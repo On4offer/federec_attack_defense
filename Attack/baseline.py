@@ -1,5 +1,5 @@
 # from client import FedRecClient
-from client import FedRecClient
+from DL_FRS.client import FedRecClient
 
 class BaselineAttackClient(FedRecClient):
     def train_(self, items_emb, reg=0):

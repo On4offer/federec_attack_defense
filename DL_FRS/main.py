@@ -95,7 +95,7 @@ def main():
             total_loss = np.mean(total_loss).item()
             t2 = time()
             test_result, target_result = server.eval_(clients)
-            print("Iteration %d, Round %d, loss = %.5f [%.1fs]" % (epoch,com_round, total_loss, t2 - t1) +
+            print("Iteration %d, Round %d, loss = %.5f [%.1fs]" % (epoch, com_round, total_loss, t2 - t1) +
                   ", (%.7f, %.7f, %.7f) on test" % tuple(test_result) +
                   ", (%.7f, %.7f, %.7f) on target." % tuple(target_result) +
                   " [%.1fs]" % (time() - t2))

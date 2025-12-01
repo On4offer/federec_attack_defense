@@ -13,12 +13,12 @@ def parse_args():
     parser.add_argument('--layers', nargs='?', default='[8,8]', help="Dim of mlp layers.")
     parser.add_argument('--num_neg', type=int, default=1, help='Number of negative items.')
     parser.add_argument('--path', nargs='?', default='Data/', help='Input data path.')
-    parser.add_argument('--dataset', nargs='?', default='ML-100K', help='Choose a dataset.') 
+    parser.add_argument('--dataset', nargs='?', default='AZ', help='Choose a dataset.')
     parser.add_argument('--device', nargs='?', default='cuda' if cuda.is_available() else 'cpu',
                         help='Which device to run the model.')
 
     parser.add_argument('--lr', type=float, default=5e-3, help='Learning rate.')
-    parser.add_argument('--epochs', type=int, default=60, help='Number of epochs.')
+    parser.add_argument('--epochs', type=int, default=100, help='Number of epochs.')
     parser.add_argument('--batch_size', type=int, default=256, help='Batch size.')
     parser.add_argument('--items_limit', type=int, default=30, help='Limit of items.')
     parser.add_argument('--clients_limit', type=float, default=0.05, help='Limit of proportion of malicious clients.')
@@ -35,6 +35,10 @@ def parse_args():
 
     # 添加 contribution_threshold 参数
     parser.add_argument('--contribution_threshold', type=float, default=0.1, help='Threshold for client contribution')
+
+    parser.add_argument('--gamma', type=float, default=1, help='Weight for KL term inside LEDG')
+    parser.add_argument('--sigma', type=float, default=0.05, help='Std of Gaussian noise on server.')
+    parser.add_argument('--count_alpha', type=float, default=0.5, help='Freq-normalization power: grad / count^alpha (server-side).')
 
     return parser.parse_args()
 

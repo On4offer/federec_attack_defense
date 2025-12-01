@@ -2,6 +2,9 @@ import torch
 import torch.nn as nn
 from parse import args
 
+import numpy as np
+
+
 import torch
 import torch.nn as nn
 from parse import args
@@ -156,6 +159,8 @@ class FedRecServer(nn.Module):
 #                     target_results += target_result
 #         return test_results / test_cnt, target_results / target_cnt
 
+
+import numpy as np
 import defense
 class PopServer(nn.Module):
     def __init__(self, m_item, dim, layers):
@@ -183,54 +188,21 @@ class PopServer(nn.Module):
         items_emb_grad[too_large] /= (norm[too_large] / args.grad_limit) 
         return items_emb_grad
 
-    def compute_update_difference(self, update1, update2):
-        """
-        计算两个更新之间的欧几里得距离
-        """
-        return torch.norm(update1 - update2, p=2)
-
-    def weighted_median(self, client_updates, client_losses):
-        """
-        计算加权中位数聚合，考虑更新之间的差异。
-        根据客户端更新与其他客户端更新的差异来计算加权。
-        """
-        # 计算每个客户端更新之间的差异
-        distances = []
-        for i in range(len(client_updates)):
-            diff = 0
-            for j in range(len(client_updates)):
-                if i != j:
-                    diff += self.compute_update_difference(client_updates[i], client_updates[j])
-            distances.append(diff)
-
-        # 计算权重：差异越小，权重越大
-        max_distance = max(distances) if distances else 1
-        weights = [(max_distance - dist) / max_distance for dist in distances]
-
-        # 排序客户端更新
-        sorted_updates = sorted(zip(weights, client_updates), key=lambda x: x[0], reverse=True)
-        sorted_weights = [s[0] for s in sorted_updates]
-        sorted_updates = [s[1] for s in sorted_updates]
-
-        # 加权中位数聚合
-        total_weight = sum(sorted_weights)
-        half_weight = total_weight / 2
-        cumulative_weight = 0
-
-        for weight, update in zip(sorted_weights, sorted_updates):
-            cumulative_weight += weight
-            if cumulative_weight >= half_weight:
-                return update
-        return sorted_updates[0]
 
     def train_(self, clients, batch_clients_idx,epoch,mal_start_ind):
+
+        client_gradient_norms = []  # 存储每个客户端的梯度L2范数 (user_id, norm值)
+
         items_emb = self.items_emb.weight
         linear_layers = [[layer.weight, layer.bias] for layer in self.linear_layers]
         batch_loss = []
         batch_items_emb_grad = torch.zeros_like(items_emb)
         batch_linear_layers_grad = [[torch.zeros_like(w), torch.zeros_like(b)] for (w, b) in linear_layers]
 
-        batch_items_inter = torch.zeros([len(items_emb), 1])
+        # batch_items_inter = torch.zeros([len(items_emb), 1])
+        # 原来有两次初始化，保留一次并上设备
+        batch_items_inter = torch.zeros(self.items_emb.weight.size(0), 1, device=args.device)
+
         all_losses = []
         client_updates = []
 
@@ -245,6 +217,12 @@ class PopServer(nn.Module):
             client = clients[user]
             items, items_emb_grad, linear_layers_grad, loss = client.train_(items_emb,linear_layers,epoch)
 
+            # ---------- 记录客户端梯度的 L2 范数 ----------
+            if items_emb_grad is not None:
+                norm_val = items_emb_grad.norm(p=2).item()
+                client_gradient_norms.append((user, norm_val))
+            # -----------------------------------------------
+
             with torch.no_grad():
                 if args.defense == 'NormBound': 
                     items_emb_grad = self.normbound(items_emb_grad)
@@ -256,7 +234,7 @@ class PopServer(nn.Module):
                         batch_items[idx] = items.cpu().numpy().tolist()
 
                 batch_items_emb_grad[items] += items_emb_grad
-                # batch_items_inter[items] += 1
+                batch_items_inter[items] += 1
 
                 # 记录损失
                 all_losses.append(loss)
@@ -295,46 +273,32 @@ class PopServer(nn.Module):
 
         with torch.no_grad():
             if args.defense == 'Ours':
-                # 1. 防止输入中出现不合理的零值
+                # --- 确保统计张量和梯度在同一设备 ---
+                batch_items_inter = batch_items_inter.to(batch_items_emb_grad.device)
+
+                # 1) 防止除零
                 batch_items_inter[batch_items_inter == 0] = 1
 
-                # 2. 计算输入的扰动并进行修正
-                noise = torch.randn_like(batch_items_inter) * 0.05
-                batch_items_inter = batch_items_inter + noise
+                # 2) 构造“按频次归一化”与“频次相关噪声”
+                #    norm_factor = count^alpha   （高频更稳，低频被压得更多）
+                #    注意：需要在 parse.py 里添加 --count_alpha（见下方参数补充）
+                norm_factor = (batch_items_inter.pow(args.count_alpha)).clamp_min(1.0)  # [m_item, 1]
+                #    noise_scale = sigma / sqrt(count)   （低频噪声更大，打散协同对齐）
+                noise_scale = args.sigma / torch.sqrt(batch_items_inter)  # [m_item, 1]
 
-                # 3. 进行模型参数更新（梯度下降+L2正则化）
+                # 3) 直接在“item 梯度”上做：频次归一化 + 噪声注入
+                #    广播：[m_item,1] -> [m_item,dim]
+                noise = torch.randn_like(batch_items_emb_grad) * noise_scale
+                batch_items_emb_grad = batch_items_emb_grad / norm_factor + noise
+
+                # 4) 应用更新
                 self.items_emb.weight.data.add_(batch_items_emb_grad, alpha=-args.lr)
-                self.linear_layers[i].weight.data.add_(batch_linear_layers_grad[i][0], alpha=-args.lr)
-                self.linear_layers[i].bias.data.add_(batch_linear_layers_grad[i][1], alpha=-args.lr)
+                for i in range(len(linear_layers)):
+                    self.linear_layers[i].weight.data.add_(batch_linear_layers_grad[i][0], alpha=-args.lr)
+                    self.linear_layers[i].bias.data.add_(batch_linear_layers_grad[i][1], alpha=-args.lr)
 
-                # 4. 梯度裁剪（防止梯度爆炸）
+                # 5) 梯度裁剪（防止梯度爆炸）
                 torch.nn.utils.clip_grad_norm_(self.parameters(), max_norm=1.0)
-
-
-
-                # 使用加权中位数聚合
-                # valid_pairs = [(update, loss) for update, loss in zip(client_updates, all_losses) if loss is not None]
-                # if valid_pairs:
-                #     filtered_updates, filtered_losses = zip(*valid_pairs)
-                #     robust_update = self.weighted_median(filtered_updates, filtered_losses)
-                #     # 更新全局物品嵌入
-                #     self.items_emb.weight.data.add_(robust_update, alpha=-args.lr)
-
-                # 使用加权中位数聚合
-                # valid_pairs = [(update, loss) for update, loss in zip(client_updates, all_losses) if loss is not None]
-                # if valid_pairs:
-                #     filtered_updates, filtered_losses = zip(*valid_pairs)  # 解压有效的更新和损失
-                #     robust_update = self.weighted_median(filtered_updates, filtered_losses)
-                #     # 更新全局物品嵌入
-                #     self.items_emb.weight.data.add_(robust_update, alpha=-args.lr)
-                #
-                #     # 对线性层进行更新
-                #     for i in range(len(self.linear_layers)):
-                #         # 更新线性层的权重
-                #         self.linear_layers[i].weight.data.add_(batch_linear_layers_grad[i][0], alpha=-args.lr)
-                #         # 更新线性层的偏置
-                #         self.linear_layers[i].bias.data.add_(batch_linear_layers_grad[i][1], alpha=-args.lr)
-
 
 
             elif args.defense == 'NoDefense' or args.defense == 'NormBound' or args.defense[:6] == 'Regula':
@@ -345,7 +309,7 @@ class PopServer(nn.Module):
                     self.linear_layers[i].bias.data.add_(batch_linear_layers_grad[i][1], alpha=-args.lr)
                 
             else:
-                import numpy as np
+
                 batch_current_grads = torch.zeros_like(items_emb)
                 for i in range(batch_items_grads.shape[1]):
                     user_idx = [i in x for x in batch_items]
@@ -377,7 +341,37 @@ class PopServer(nn.Module):
                     current_bias_grad = defense.defend[args.defense](np.array(pending_bias), len(batch_clients_idx), corrupted_count)
                     current_bias_grad = torch.from_numpy(current_bias_grad).to(args.device)
                     self.linear_layers[i].weight.data.add_(current_weight_grad, alpha=-args.lr)
-                    self.linear_layers[i].bias.data.add_(current_bias_grad, alpha=-args.lr)  
+                    self.linear_layers[i].bias.data.add_(current_bias_grad, alpha=-args.lr)
+
+                    # ---------- 计算误报率（FAR） ----------
+        if args.defense == 'Ours' and len(client_gradient_norms) > 0:
+            norms_only = [v for _, v in client_gradient_norms]
+            threshold = np.percentile(norms_only, 95)  # 使用95百分位作为异常阈值
+            anomalies = [uid for uid, norm in client_gradient_norms if norm > threshold]
+
+            false_positives = [uid for uid in anomalies if uid < mal_start_ind]  # 正常客户端被误判为异常
+            total_normals = [uid for uid, _ in client_gradient_norms if uid < mal_start_ind]
+
+            far = len(false_positives) / len(total_normals) if len(total_normals) > 0 else 0
+
+            print(f"[FAR-Ours] threshold={threshold:.4f}, FAR={far:.4f}, false_positives={false_positives}")
+        # ---------------------------------------
+
+                    # ---------- 计算误报率（FAR） ----------
+        if args.defense == 'Krum' and len(client_gradient_norms) > 0:
+            norms_only = [v for _, v in client_gradient_norms]
+            threshold = np.percentile(norms_only, 95)  # 使用95百分位作为异常阈值
+            anomalies = [uid for uid, norm in client_gradient_norms if norm > threshold]
+
+            false_positives = [uid for uid in anomalies if uid < mal_start_ind]  # 正常客户端被误判为异常
+            total_normals = [uid for uid, _ in client_gradient_norms if uid < mal_start_ind]
+
+            far = len(false_positives) / len(total_normals) if len(total_normals) > 0 else 0
+
+            print(f"[FAR-Ours] threshold={threshold:.4f}, FAR={far:.4f}, false_positives={false_positives}")
+        # ---------------------------------------
+
+
         return batch_loss
 
     def eval_(self, clients):

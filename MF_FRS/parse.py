@@ -8,7 +8,7 @@ def parse_args():
     parser.add_argument('--dim', type=int, default=32, help='Dim of latent vectors.')
     parser.add_argument('--path', nargs='?', default='Data/', help='Input data path.')
     parser.add_argument('--dataset', nargs='?',default='ML-100K', help='Choose a dataset.')
-    parser.add_argument('--device', nargs='?', default='cuda:2' if cuda.is_available() else 'cpu',
+    parser.add_argument('--device', nargs='?', default='cuda' if cuda.is_available() else 'cpu',
                         help='Which device to run the model.')
 
     parser.add_argument('--lr', type=float, default=1, help='Learning rate.') 
@@ -32,6 +32,10 @@ def parse_args():
     parser.add_argument('--regula_size', type=int, default=10, help='Regula size.')
     parser.add_argument('--ipe_mu', type=float, default=1e-0, help='Learning rate on FedRecAttack.')
     parser.add_argument('--uea_mu', type=float, default=1e-0, help='Learning rate on FedRecAttack.')
+
+    parser.add_argument('--layers', nargs='?', default='[8,8]', help="Dim of mlp layers.")
+
+
     return parser.parse_args()
 
 args = parse_args()

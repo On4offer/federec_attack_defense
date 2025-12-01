@@ -24,10 +24,12 @@ def main():
     m_item, all_train_ind, all_test_ind, part_train_ind, items_popularity = load_dataset(args.path + args.dataset)
     target_items = np.random.choice(m_item, args.T, replace=False).tolist()
 
-    server = FedRecServer(m_item, args.dim).to(args.device)
+    # server = FedRecServer(m_item, args.dim).to(args.device)
+    server = FedRecServer(m_item, args.dim, eval(args.layers)).to(args.device)
+
     clients = []
     for train_ind, test_ind in zip(all_train_ind, all_test_ind):
-        if args.defense=='Regula':
+        if args.defense == 'Regula':
                     clients.append(
             FedRecClientDefense(train_ind, test_ind, target_items, m_item, args.dim).to(args.device)
         )

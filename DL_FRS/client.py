@@ -184,7 +184,10 @@ class FedRecClientDefense(nn.Module):
             if epoch > 1:
                 loss_ipe=-(weighted*torch.cosine_similarity(new_items_emb[self.rank][:, None], items_emb[self.unpop_indices], dim=2).mean(dim=1)).sum()
             loss_uea = -(weighted*F.kl_div(F.log_softmax(new_items_emb[self.rank],dim=1), F.softmax(self._user_emb.weight,dim=1), reduction='none').mean(1)).sum()
-            loss = loss_bce+ipe_mu*loss_ipe+uea_mu*loss_uea
+
+            # loss = loss_bce+ipe_mu*loss_ipe+uea_mu*loss_uea
+            loss = loss_bce + ipe_mu * loss_ipe + (uea_mu * args.gamma) * loss_uea
+
             if torch.isnan(loss).any():
                 print(loss)
             loss.backward()
