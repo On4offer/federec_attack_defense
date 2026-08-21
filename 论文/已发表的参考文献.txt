@@ -1,0 +1,427 @@
+References
+[1] J. Baek, W. Jeong, J. Jin, J. Yoon, S.J. Hwang, Personalized subgraph federated 
+learning, in: International Conference on Machine Learning, PMLR, 2023, pp. 
+1396–1415.
+[2] C. Chen, Z. Xu, W. Hu, Z. Zheng, J. Zhang, Fedgl: Federated graph learning 
+framework with global self-supervision, Inf. Sci. 657 (2024) 119976.
+[3] F. Chen, P. Li, T. Miyazaki, C. Wu, Fedgraph: Federated graph learning with 
+intelligent sampling, IEEE Trans. Parallel Distrib. Syst. 33 (8) (2021) 1775–1786.
+[4] F. Chen, G. Long, Z. Wu, T. Zhou, J. Jiang, Personalized federated learning with 
+graph, arXiv preprint arXiv:2203.00829, 2022.
+[5] Z. Chen, L. Fu, J. Yao, W. Guo, C. Plant, S. Wang, Learnable graph convolutional 
+network and feature fusion for multi-view learning, Inf. Fusion 95 (2023) 109–119.
+[6] V.P. Dwivedi, A.T. Luu, T. Laurent, Y. Bengio, X. Bresson, Graph neural networks with learnable structural and positional representations, arXiv preprint 
+arXiv:2110.07875, 2021.
+[7] C. Fan, J. Hu, J. Huang, Private semi-supervised federated learning, in: IJCAI, 2022, 
+pp. 2009–2015.
+[8] X. Fu, B. Zhang, Y. Dong, C. Chen, J. Li, Federated graph machine learning: A survey 
+of concepts, techniques, and applications, ACM SIGKDD Explorations Newsletter 
+24 (2) (2022) 32–47.
+[9] W. Hamilton, Z. Ying, J. Leskovec, Inductive representation learning on large 
+graphs, Adv. Neural Inf. Process. Syst. 30 (2017).
+[10] W. Huang, G. Wan, M. Ye, B. Du, Federated graph semantic and structural learning, 
+in: IJCAI, 2023.
+[11] W. Huang, M. Ye, Z. Shi, G. Wan, H. Li, B. Du, Q. Yang, A federated learning for 
+generalization, robustness, fairness: A survey and benchmark, TPAMI (2024).
+[12] S. Khare, T. Chatterjee, S. Gupta, A. Patel, Analyzing phytocompounds, antioxidants, and in-silico molecular docking of plant-derived potential andrographis 
+paniculata inhibitory action to managed beta thalassemia, Medinformatics 1 (3)
+(2024) 122–130.
+[13] T.N. Kipf, M. Welling, Semi-supervised classification with graph convolutional 
+networks, arXiv preprint arXiv:1609.02907, 2016.
+[14] R. Lei, P. Wang, J. Zhao, L. Lan, J. Tao, C. Deng, J. Feng, X. Wang, X. Guan, 
+Federated learning over coupled graphs, IEEE Trans. Parallel Distrib. Syst. 34 (4)
+(2023) 1159–1172.
+[15] T. Li, A.K. Sahu, M. Zaheer, M. Sanjabi, A. Talwalkar, V. Smith, Federated 
+optimization in heterogeneous networks, Proc. Mach. Learn. Syst. 2 (2020)
+429–450.
+[16] X. Li, Z. Wu, W. Zhang, H. Sun, R.-H. Li, G. Wang, Adafgl: A new paradigm for 
+federated node classification with topology heterogeneity, in: 2024 IEEE 40th 
+International Conference on Data Engineering (ICDE), IEEE, 2024, pp. 2517–2530.
+[17] X. Li, Y. Zhu, B. Pang, G. Yan, Y. Yan, Z. Li, Z. Wu, W. Zhang, R.-H. Li, G. Wang, 
+Openfgl: A comprehensive benchmarks for federated graph learning, arXiv preprint 
+arXiv:2408.16288, 2024.
+[18] Y. Li, H. Wang, Y. Qi, W. Liu, R. Li, Re-fed+: A better replay strategy for federated 
+incremental learning, IEEE Trans. Pattern Anal. Mach. Intell. (2025).
+[19] B. Liu, N. Lv, Y. Guo, Y. Li, Recent advances on federated learning: A systematic 
+survey, Neurocomputing 597 (2024) 128019.
+[20] J. Liu, J. Cheng, R. Han, W. Tu, J. Wang, X. Peng, Federated graph-level clustering network, in: Proceedings of the Thirty-Ninth AAAI Conference on Artificial 
+Intelligence (AAAI), 2025.
+[21] M. Liu, Y. Liu, K. Liang, S. Wang, S. Zhou, X. Liu, Deep temporal graph clustering, 
+in: International Conference on Learning Representations (ICLR), 2024.
+[22] R. Liu, P. Xing, Z. Deng, A. Li, C. Guan, H. Yu, Federated graph neural networks: Overview, techniques, and challenges, IEEE Trans. Neural Netw. Learn. Syst. 
+(2024).
+[23] G. Long, M. Xie, T. Shen, T. Zhou, X. Wang, J. Jiang, Multi-center federated learning: clients clustering for better personalization, World Wide Web 26 (1) (2023) 
+481–500.
+[24] J. Luo, S. Wu, Adapt to adaptation: Learning personalization for cross-silo federated 
+learning, in: IJCAI: proceedings of the conference, vol. 2022, 2022, pp. 2166.
+[25] S. Maddock, G. Cormode, T. Wang, C. Maple, S. Jha, Federated boosted decision 
+trees with differential privacy, in: Proceedings of the 2022 ACM SIGSAC Conference 
+on Computer and Communications Security, 2022, pp. 2249–2263.
+[26] B. McMahan, E. Moore, D. Ramage, S. Hampson, B.A. y Arcas, Communicationefficient learning of deep networks from decentralized data, in: Artificial intelligence and statistics, PMLR, 2017, pp. 1273–1282.
+[27] L. Meng, Z. Qi, L. Wu, X. Du, Z. Li, L. Cui, X. Meng, Improving global generalization 
+and local personalization for federated learning, IEEE Trans. Neural Netw. Learn. 
+Syst. (2024).
+
+
+References 
+[1] X. Chen, S. Jia, Y. Xiang, A review: knowledge reasoning over knowledge graph, 
+Expert Syst. Appl. 141 (2020) 112948. 
+[2] N.A. Mirza, N. Akhtar-Danesh, C. Noesgaard, L. Martin, E. Staples, A concept 
+analysis of abductive reasoning, J. Adv. Nurs. 70 (9) (2014) 1980–1994. 
+[3] J.M. Ross, Informatics creativity: a role for abductive reasoning? Commun. ACM 
+53 (2) (2010) 144–148. 
+[4] Barber, K.S., & Lam, D. (2003). Enabling abductive reasoning for agent software 
+comprehension. In 18th International Joint Conference on Artificial Intelligence 
+Workshop on Agents and Automated Reasoning, Acapulco, Mexico (pp. 7-13). 
+[5] E. Lamma, P. Mello, M. Milano, F. Riguzzi, Integrating induction and abduction in 
+logic programming, Inf. Sci. 116 (1) (1999) 25–54. 
+[6] L. Liu, B. Du, Y.R. Fung, H. Ji, J. Xu, H. Tong, Kompare: A knowledge graph 
+comparative reasoning system, Proc. 27th ACM SIGKDD Conf. Knowl. Discov. Data 
+Min. (2021, August) 3308–3318. 
+[7] X. Chen, S. Jia, Y. Xiang, A review: Knowledge reasoning over knowledge graph, 
+Expert Syst. Appl. 141 (2020) 112948. 
+[8] S.P. Guan, X.L. Jin, Y.T. Jia, Y.Z. Wang, X.Q. Cheng, Knowledge Reasoning Over 
+Knowledge Graph: A Survey, J. Softw. 29 (10) (2018) 2966–2994. 
+[9] Y.B. Wu, F. Yang, G.H. Lai, K. Lin, Research progress of knowledge graph learning 
+and reasoning, J. Chin. Comput. Syst. 37 (9) (2016) 2007–2013. 
+[10] Z. Xu, Y. Sheng, L. He, Y. Wang, Review on knowledge graph techniques, J. Univ. 
+Electron. Sci. Technol. China 45 (4) (2016) 589. 
+[11] H.N. Song, G. Zhao, R.Y. Sun, Developments of Knowledge Reasoning Based on 
+Deep Reinforcement Learning, Comput. Eng. Appl. 58 (1) (2022) 14. 
+[12] X. Wu, J. Duan, Y. Pan, M. Li, Medical knowledge graph: data sources, 
+construction, reasoning, and applications, Big Data Min. Anal. 6 (2) (2023) 
+201–217. 
+[13] Y. Jiang, M. Bansal, Avoiding reasoning shortcuts: adversarial evaluation, 
+training, and model development for multi-Hop QA, Proc. 57th Annu. Meet. 
+Assoc. Comput. Linguist. (2019), https://doi.org/10.18653/v1/p19-1262. 
+[14] S. Ji, S. Pan, E. Cambria, P. Marttinen, S.Y. Philip, A survey on knowledge graphs: 
+Representation, acquisition, and applications, IEEE Trans. Neural Netw. Learn. 
+Syst. 33 (2) (2021) 494–514. 
+[15] F. Moghimifar, L. Qu, T.Y. Zhuo, G. Haffari, M. Baktashmotlagh, Neural-symbolic 
+commonsense reasoner with relation predictors, Proc. 59th Annu. Meet. Assoc. 
+Comput. Linguist. 11th Int. Jt. Conf. Nat. Lang. Process. (Vol. 2: Short. Pap. ) (2021) 
+797–802, https://doi.org/10.18653/v1/2021.acl-short.100. 
+[16] Y. Zhu, X. Liang, B. Lin, Q. Ye, J. Jiao, L. Lin, X. Liang, Configurable graph 
+reasoning for visual relationship detection, IEEE Trans. Neural Netw. Learn. Syst. 
+33 (1) (2020) 117–129. 
+[17] Z. Li, X. Jin, S. Guan, W. Li, J. Guo, Y. Wang, X. Cheng, Search from History and 
+Reason for Future: Two-stage Reasoning on Temporal Knowledge Graphs, Proc. 
+59th Annu. Meet. Assoc. Comput. Linguist. 11th Int. Jt. Conf. Nat. Lang. Process. 
+Volume 1: Long Papers (2021) 4732–4743. 
+[18] L. Zhu, N. Laptev, Deep and confident prediction for time series at uber. In 2017 
+IEEE International Conference on Data Mining Workshops (ICDMW) (pp. 103- 
+110). IEEE. In International Conference on Machine Learning, PMLR, 2017, 
+November, pp. 4470–4479. 
+[19] K. Keith, D. Jensen, B. O’Connor, Text and Causal Inference: A Review of Using 
+Text to Remove Confounding from Causal Estimates, Proc. 58th Annu. Meet. 
+Assoc. Comput. Linguist. (2020) 5332–5344, https://doi.org/10.18653/v1/2020. 
+acl-main.474. 
+[20] Z. Peng, W. Liu, S. An, Haze pollution causality mining and prediction based on 
+multi-dimensional time series with PS-FCM, Inf. Sci. 523 (2020) 307–317. 
+[21] K. Bollacker, C. Evans, P. Paritosh, T. Sturge, J. Taylor, Freebase: a collaboratively 
+created graph database for structuring human knowledge, Proc. 2008 ACM 
+SIGMOD Int. Conf. Manag. data (2008, June) 1247–1250. 
+[22] A. Bordes, N. Usunier, A. Garcia-Duran, J. Weston, O. Yakhnenko, Translating 
+embeddings for modeling multi-relational data, Adv. Neural Inf. Process. Syst. 
+(2013) 26. 
+[23] K. Toutanova, D. Chen, Observed versus latent features for knowledge base and 
+text inference, Proc. 3rd Workshop Contin. Vector Space Models their Compos. 
+(2015, July) 57–66. 
+[24] G.A. Miller, WordNet: a lexical database for English, Commun. ACM 38 (11) 
+(1995) 39–41. 
+[25] T. Dettmers, P. Minervini, P. Stenetorp, S. Riedel, Convolutional 2d knowledge 
+graph embeddings, Proc. AAAI Conf. Artif. Intell. Vol. 32 (No. 1) (2018, April). 
+[26] F.M. Suchanek, G. Kasneci, G. Weikum, Yago: a core of semantic knowledge,
+
+References 
+[1] Rosalind W. Picard, Affective Computing, MIT Press,, 2000. 
+[2] Edward Sapir, An introduction to the study of speech, Language (1 () (1921). 
+[3] M.Shamim Hossain, Ghulam Muhammad, Emotion recognition using deep 
+learning approach from audio–visual emotional big data, Inf. Fusion 49 (2019) 
+69–78. 
+[4] Kun Han, Dong Yu, et al., Speech emotion recognition using deep neural network 
+and extreme learning machine, Interspeech 2014 (2014). 
+[5] Taiba Majid Wani, Teddy Surya Gunawan, et al., A comprehensive review of 
+speech emotion recognition systems, IEEE Access 9 (2021) 47795–47814. 
+[6] Fahad, Md Shah, Ashish Ranjan, et al., A survey of speech emotion recognition in 
+natural environment, Digit. Signal Process. 110 (2021), 102951. 
+[7] Mumtaz Begum Mustafa, Mansoor A.M. Yusoof, et al., Speech emotion 
+recognition research: an analysis of research focus, Int. J. Speech Technol. 21 
+(2018) 137–156. 
+[8] Dimitrios Ververidis, Constantine Kotropoulos, Emotional speech recognition: 
+Resources, features, and methods, Speech Commun. 48 (9) (2006) 1162–1181. 
+[9] Liscombe, Jackson, Giuseppe Riccardi, et al., Using context to improve emotion 
+detection in spoken dialog systems, 2005. 
+[10] Suraj Tripathi, Abhay Kumar, et al., Deep learning based emotion recognition 
+system using speech features and transcriptions, arXiv preprint, arXiv 05681 
+(1906) 2019. 
+[11] Siddique Latif, Rajib Rana, et al., Deep architecture enhancing robustness to 
+noise, adversarial attacks, and cross-corpus setting for speech emotion 
+recognition, in: Proceedings of the 21st Annual Conference of the International 
+Speech Communication Association. (INTERSPEECH 2020), vol. 4, University of 
+Southern Queensland,, 2020, pp. 2327–2331. 
+[12] Danqing Luo, Yuexian Zou, et al., Investigation on joint representation learning 
+for robust feature extraction in speech emotion recognition, Interspeech (2018) 
+152–156. 
+[13] Jian Huang, Jianhua Tao, et al., Learning utterance-level representations with 
+label smoothing for speech emotion recognition, INTERSPEECH (2020) 
+4079–4083. 
+[14] Po-Wei Hsiao, Chia-Ping Chen, Effective attention mechanism in dynamic models 
+for speech emotion recognition. 2018 IEEE International Conference on 
+Acoustics, Speech and Signal Processing (ICASSP), IEEE,, 2018, pp. 2526–2530. 
+[15] Fangfang Zhu-Zhou, Roberto Gil-Pita, Joaquín García-Gomez, ´ Manuel RosaZurera, Robust multi-scenario speech-based emotion recognition system, Sensors 
+22 (6) (2022) 2343. 
+[16] Hengshun Zhou, Jun Du, et al., Using speech enhancement preprocessing for 
+speech emotion recognition in realistic noisy conditions, INTERSPEECH (2020) 
+4098–4102. 
+[17] Muhammad Fahreza Alghifari, Teddy Surya Gunawan, et al., Speech emotion 
+recognition using deep feedforward neural network, Indones. J. Electr. Eng. 
+Comput. Sci. 10 (2) (2018) 554–561. 
+[18] Surekha Reddy Bandela, T. Kishore Kumar, Unsupervised feature selection and 
+NMF de-noising for robust Speech Emotion Recognition, Appl. Acoust. 172 
+(2021), 107645. 
+[19] Lahiru Wijayasingha, John A. Stankovic, Robustness to noise for speech emotion 
+classification using CNNs and attention mechanisms, Smart Health 19 (2021), 
+100165. 
+[20] Gang Liu, Wei He, et al., Feature fusion of speech emotion recognition based on 
+deep learning. 2018 International Conference on Network Infrastructure and 
+Digital Content (IC-NIDC), IEEE,, 2018, pp. 193–197. 
+[21] Anusha Koduru, Hima Bindu Valiveti, et al., Feature extraction algorithms to 
+improve the speech emotion recognition rate, Int. J. Speech Technol. 23 (1) 
+(2020) 45–55. 
+[22] Mingke Xu, Fan Zhang, et al., Head fusion: Improving the accuracy and 
+robustness of speech emotion recognition on the IEMOCAP and RAVDESS dataset, 
+IEEE Access 9 (2021) 74539–74549. 
+[23] Abdelaziz A. Abdelhamid, El-Sayed M. El-Kenawy, et al., Robust speech emotion 
+recognition using CNN+ LSTM based on stochastic fractal search optimization 
+algorithm, IEEE Access 10 (2022) 49265–49284. 
+[24] Th´eo Deschamps-Berger, Lori Lamel, Laurence Devillers, End-to-end speech 
+emotion recognition: challenges of real-life emergency call centers data 
+recordings. 9th International Conference on Affective Computing and Intelligent 
+Interaction (ACII), IEEE,, 2021, pp. 1–8. 
+[25] Yi Chang, Sofiane Laridi, Zhao Ren, et al., Robust federated learning against 
+adversarial attacks for speech emotion recognition, arXiv preprint, arXiv 2203 
+(2022) 04696. 
+[26] Jia-Hao Hsu, Ming-Hsiang Su, et al., Speech emotion recognition considering 
+nonverbal vocalization in affective conversations, IEEE/ACM Trans. Audio, 
+Speech, Lang. Process. 29 (2021) 1675–1686. 
+[27] Yongming Huang, Kexin Tian, et al., Feature fusion methods research based on 
+deep belief networks for speech emotion recognition under noise condition, 
+J. Ambient Intell. Humaniz. Comput. 10 (2019) 1787–1798. 
+[28] Lu-Qiao Li, Kai Xie, et al., Emotion recognition from speech with StarGAN and 
+Dense-DCNN, IET Signal Process. 16 (1) (2022) 62–79.
+
+References
+[1] Tyler C Dalal, Liangbing Liang, Angelica M Silva, Michael Mackinley, Alban Voppel,
+and Lena Palaniyappan. Speech based natural language profile before, during and after the onset of psychosis: a cluster analysis. Acta Psychiatr. Scand., 151(3):332–347,
+2025.
+[2] Rongheng Lin, Zheyu He, Hua Zou, and Budan Wu. Load data analysis based
+on timestamp-based self-adaptive evolutionary clustering. IEEE Trans. Ind. Inf.,
+19(12):11508–11517, 2023.
+[3] Jianbo Tang, Yuxin Zhao, Xuexi Yang, Min Deng, Huimin Liu, Chen Ding, Ju Peng,
+and Xiaoming Mei. Statistical and density-based clustering of geographical flows for
+crowd movement patterns recognition. Appl. Soft Comput., 163:111912, 2024.
+[4] Yifan Wu, Chuan Li, Shuai Yang, and Yun Bai. Multiscale reduction clustering of
+vibration signals for unsupervised diagnosis of machine faults. Appl. Soft Comput.,
+142:110358, 2023.
+[5] Junyou Shi, Yi Deng, and Zili Wang. Analog circuit fault diagnosis based on density
+peaks clustering and dynamic weight probabilistic neural network. Neurocomputing,
+407:354–365, 2020.
+[6] Rahman Farnoosh and Fatemeh Aghagoli. Brain magnetic resonance images segmentation via improved mixtures of factor analyzers based on dynamic co-clustering.
+Neurocomputing, 583:127551, 2024.
+[7] Alex Rodriguez and Alessandro Laio. Clustering by fast search and find of density
+peaks. science, 344(6191):1492–1496, 2014.
+[8] Yizhang Wang, Jiaxin Qian, Muhammad Hassan, Xinyu Zhang, Tao Zhang, Chao
+Yang, Xingxing Zhou, and Fengjin Jia. Density peak clustering algorithms: A review
+on the decade 2014–2023. Expert Syst. Appl., 238:121860, 2024.
+[9] Qinghua Zhang, Yongyang Dai, and Guoyin Wang. Density peaks clustering based
+on balance density and connectivity. Pattern Recognit., 134:109052, 2023.
+[10] Jian Hou, Aihua Zhang, and Naiming Qi. Density peak clustering based on relative
+density relationship. Pattern Recognit., 108:107554, 2020.
+[11] Dong Jiang, Wenke Zang, Rui Sun, Zehua Wang, and Xiyu Liu. Adaptive density
+peaks clustering based on k-nearest neighbor and gini coefficient. IEEE Access,
+8:113900–113917, 2020.
+[12] Chao Li, Shifei Ding, Xiao Xu, Haiwei Hou, and Ling Ding. Fast density peaks
+clustering algorithm based on improved mutual k-nearest-neighbor and sub-cluster
+merging. Inf. Sci., 647:119470, 2023.
+[13] Dongdong Cheng, Qingsheng Zhu, Jinlong Huang, Quanwang Wu, and Lijun Yang.
+Clustering with local density peaks-based minimum spanning tree. IEEE Trans.
+Knowl. Data Eng., 33(2):374–387, 2021.
+[14] Teng Qiu and Yong-Jie Li. Fast ldp-mst: An efficient density-peak-based clustering
+method for large-size datasets. IEEE Trans. Knowl. Data Eng., 35(5):4767–4780,
+2023.
+[15] Yewang Chen, Xiaoliang Hu, Wentao Fan, Lianlian Shen, Zheng Zhang, Xin Liu,
+Jixiang Du, Haibo Li, Yi Chen, and Hailin Li. Fast density peak clustering for large
+scale data based on knn. Knowl.-Based Syst., 187:104824, 2020.
+[16] Junyi Guan, Sheng Li, Xiongxiong He, Jinhui Zhu, and Jiajia Chen. Fast hierarchical clustering of local density peaks via an association degree transfer method.
+Neurocomputing, 455:401–418, 2021.
+[17] Jinyi Suo, Aosheng Xing, and Tonglei Sun. Density peaks clustering algorithm based
+on weighted shared nearest neighbors. In 2024 5th International Conference on
+Big Data & Artificial Intelligence & Software Engineering (ICBASE), pages 157–160,
+2024.
+[18] Jiayi Du, Taiyin Zhao, and Xucheng Li. Feddpc: A density peak clustering-based
+federated learning algorithm. in 2024 4th International Conference on Artificial
+Intelligence, Robotics, and Communication (ICAIRC), pages 760–765, 2024.
+[19] Pingxin Wang, Tingfeng Wu, and Yiyu Yao. A three-way adaptive density peak
+clustering (3w-adpc) method. Appl. Intell., 53(20):23966–23982, 2023.
+[20] Lang Wu, Fan Fan, Jun Huang, and Guoqiang Xiao. Infrared small-target detection
+via improved density peak clustering and gray-level contribution. IEEE J. Sel. Top.
+Appl. Earth Obs. Remote Sens., 18:6551–6566, 2025.
+[21] Jianhua Jiang, Dehao Hao, Yujun Chen, Milan Parmar, and Keqin Li. Gdpc:
+Gravitation-based density peaks clustering algorithm. Phys. A, 502:345–355,
+2018.
+[22] Jianhua Jiang, Yujun Chen, Dehao Hao, and Keqin Li. Dpc-lg: Density peaks clus-
+-
+tering based on logistic distribution and gravitation. Physica A: Stat. Mech. Appl.,
+514:25–35, 2019.
+[23] Shifei Ding, Wei Du, Xiao Xu, Tianhao Shi, Yanru Wang, and Chao Li. An im
+proved density peaks clustering algorithm based on natural neighbor with a merging
+strategy. Inf. Sci., 624:252–276, 2023.
+[24] Rui Liu, Hong Wang, and Xiaomei Yu. Shared-nearest-neighbor-based clustering by
+fast search and find of density peaks. Inf. Sci., 450:200–226, 2018.
+[25] Zhi-gang Su and Thierry Denoeux. Bpec: Belief-peaks evidential clustering. IEEE
+Trans. Fuzzy Syst., 27(1):111–123, 2018.
+[26] Junyi Guan, Sheng Li, Xiongxiong He, and Jiajia Chen. Clustering by fast detection
+of main density peaks within a peak digraph. Inf. Sci., 628:504–521, 2023.
+[27] Dongdong Cheng, Jinlong Huang, Sulan Zhang, Xiaohua Zhang, and Xin Luo. A novel
+approximate spectral clustering algorithm with dense cores and density peaks. IEEE
+Trans. Syst. Man Cybern. Syst., 52(4):2348–2360, 2021.
+[28] Wenjie Guo, Wei Chen, and Xinggao Liu. Density peak clustering by local centers
+and improved connectivity kernel. Inf. Sci., 666:120439, 2024.
+[29] Dongdong Cheng, Ya Li, Shuyin Xia, Guoyin Wang, Jinlong Huang, and Sulan Zhang.
+A fast granular-ball-based density peaks clustering algorithm for large-scale data.
+IEEE Trans. Neural Netw. Learn. Syst., pages 1–14, 2023.
+[30] S Rajkumar, R Gopalakrishnan, TS Shreeraksha, S Dhanaraj, and V Kabiyashwanth.
+Sampling-based density peaks clustering for energy-aware industrial iot networks.in 2025 IEEE International Students’ Conference on Electrical, Electronics and
+Computer Science (SCEECS), pages 1–7. IEEE, 2025.
+[31] Shifei Ding, Chao Li, Xiao Xu, Ling Ding, Jian Zhang, Lili Guo, and Tianhao Shi.
+A sampling-based density peaks clustering algorithm for large-scale data. Pattern
+Recognit., 136:109238, 2023.
+[32] Junyi Guan, Sheng Li, Jinhui Zhu, Xiongxiong He, and Jiajia Chen. Fast main density peak clustering within relevant regions via a robust decision graph. Pattern
+Recognit., 152:110458, 2024.
+[33] Jie Yang and Chin-Teng Lin. Autonomous clustering by fast find of mass and distance
+peaks. IEEE Trans. Pattern Anal. Mach. Intell., pages 1–14, 2025.
+[34] Eréndira Rendón, Itzel Abundez, Alejandra Arizmendi, and Elvia M Quiroz. Internal
+versus external cluster validation indexes. Int. J. Comput. Commun., 5(1):27–34,
+2011.
+[35] Xiao Xu, Shifei Ding, Lijuan Wang, and Yanru Wang. A robust density peaks clustering algorithm with density-sensitive similarity. Knowl.-Based Syst., 200:106028,
+2020.
+[36] Ruilin Zhang, Zhenguo Miao, Ye Tian, and Hongpeng Wang. A novel density peaks
+clustering algorithm based on hopkins statistic. Expert Syst. Appl., 201:116892,
+2022.
+[37] Hongjie Jia, Yuhao Wu, Qirong Mao, Yang Li, and Heping Song. Adaptive density
+subgraph clustering. IEEE Trans. Comput. Soc. Syst., 11(4):5468–5482, 2024.
+[38] Yue Pu, Wenbin Yao, Xiaoyong Li, and Adi Alhudhaif. An adaptive highly improving
+the accuracy of clustering algorithm based on kernel density estimation. Inf. Sci.,
+663:120187, 2024.
+[39] Tengfei Xu and Jianh
+
+References
+[1] S. Agrawal, D. Roy, M. Mitra, Tag embedding based personalized point of interest 
+recommendation system, Inf. Process. Manag. 58 (6) (2021) 102690.
+[2] J. Chen, H. Li, X. Zhang, F. Zhang, S. Wang, K. Wei, J. Ji, SR-HetGNN: session￾based recommendation with heterogeneous graph neural network, Knowl. Inf. Syst. 
+66 (2) (2024) 1111–1134.
+[3] Y. Cui, H. Yu, X. Guo, H. Cao, L. Wang, RAKCR: Reviews sentiment-aware based 
+knowledge graph convolutional networks for Personalized Recommendation, 
+Expert Syst. Appl. 248 (2024) 123403.
+[4] P.M.T. Do, Q. Zhang, G. Zhang, J. Lu, meta-GRS: a graph neural network for cross￾domain recommender system via meta-learning, Procedia Comput. Sci. 225 (2023) 
+2536–2545.
+[5] R. Duan, C. Jiang, H.K. Jain, Combining review-based collaborative filtering and 
+matrix factorization: a solution to rating’s sparsity problem, Decis. Support Syst. 
+156 (2022) 113748.
+[6] Y. Feng, F. Chen, J. Yu, Y. Ji, F. Wu, S. Liu, X.Y. Jing, Homogeneous and 
+heterogeneous relational graph for visible-infrared person re-identification, Pattern 
+Recognit. 158 (2025) 110981.
+[7] M. Fu, H. Qu, D. Moges, L. Lu, Attention based collaborative filtering, 
+Neurocomputing 311 (2018) 88–98.
+[8] C. Gao, Y. Zheng, N. Li, Y. Li, Y. Qin, J. Piao, Y. Quan, J. Chang, D. Jin, X. He, Y. Li, 
+A survey of graph neural networks for recommender systems: challenges, methods, 
+and directions, ACM Trans. Recomm. Syst. 1 (1) (2023) 1–51.
+[9] M.K. Hayat, S. Xue, J. Wu, J. Yang, Heterogeneous hypergraph embedding for node 
+classification in dynamic networks, IEEE Trans. Artif. Intell. (2024).
+[10] Huang, R., Han, C., & Cui, L. (2021). Tag-aware attentional graph neural networks 
+for personalized tag recommendation, in: Proceedings of the 2021 International 
+Joint Conference on Neural Networks (IJCNN), 1–8.
+[11] T.-H. Lee, S. Kim, J. Lee, C.-H. Jun, Word2Vec-based efficient privacy-preserving 
+shared representation learning for federated recommendation system in a cross￾device setting, Inf. Sci. 651 (2023) 119728.
+Fig. 7. Performance results of different algorithms across various datasets.
+M.K. Najafabadi et al. Neurocomputing 624 (2025) 129446
+19
+[12] X.J. Li, G.S. Deng, X.Z. Wang, X.L. Wu, Q.W. Zeng, A hybrid recommendation 
+algorithm based on user comment sentiment and matrix decomposition, Inf. Syst. 
+117 (2023) 102244.
+[13] D. Li, Y. Gao, Z. Wang, H. Qiu, P. Liu, Z. Xiong, Z. Zhang, Homogeneous graph 
+neural networks for third-party library recommendation, Inf. Process. Manag. 61 
+(6) (2024) 103831.
+[14] Y. Li, C. Jian, G. Zang, C. Song, X. Yuan, Node classification oriented adaptive 
+multichannel heterogeneous Graph Neural Network, Knowl. Based Syst. 292 
+(2024) 111618.
+[15] X. Li, L. Sun, M. Ling, Y. Peng, A survey of graph neural network based 
+recommendation in social networks, Neurocomputing 549 (2023) 126441.
+[16] C. Li, L. Xu, M. Yan, Y. Lei, TagDC: a tag recommendation method for software 
+information sites with a combination of deep learning and collaborative filtering, 
+J. Syst. Softw. 170 (2020) 110783.
+[17] M. Liu, J. Li, K. Liu, C. Wang, P. Peng, G. Li, Y. Cheng, G. Jia, W. Xie, Graph-ICF: 
+Item-based collaborative filtering based on graph neural network, KnowledgeBased Sys. 251 (2022) 109208.
+[18] Z. Liu, L. Meng, Q.Z. Sheng, D. Chu, J. Yu, X. Song, POI recommendation for 
+random groups based on cooperative graph neural networks, Inf. Process. Manag. 
+61 (3) (2024) 103676.
+[19] C. Lonjarret, R. Auburtin, C. Robardet, M. Plantevit, Sequential recommendation 
+with metric models based on frequent sequences, Data Min. Knowl. Discov. 35 
+(2021) 1087–1133.
+[20] P. Mateos, A. Bellogín, A systematic literature review of recent advances on 
+context-aware recommender systems, Artif. Intell. Rev. 58 (1) (2025) 1–53.
+[21] M.K. Najafabadi, Sentiment analysis incorporating convolutional neural network 
+into hidden Markov model, Comput. Intell. 40 (2) (2024) e12633.
+[22] M.K. Najafabadi, T.Z.C. Ko, S.S. Chaeikar, N. Shabani, A multi-level embedding 
+framework for decoding sarcasm using context, emotion, and sentiment feature, 
+Electronics 13 (22) (2024) 4429.
+[23] M.K. Najafabadi, M.N.R. Mahrin, A systematic literature review on the state of 
+research and practice of collaborative filtering technique and implicit feedback, 
+Artif. Intell. Rev. 45 (2) (2016) 167–201.
+[24] M.K. Najafabadi, M.N.R. Mahrin, S. Chuprat, H.M. Sarkan, Improving the accuracy 
+of collaborative filtering recommendations using clustering and association rules 
+mining on implicit data, Comput. Hum. Behav. 67 (2017) 113–128.
+[25] M.K. Najafabadi, A.H. Mohamed, M.N.R. Mahrin, A survey on data mining 
+techniques in recommender systems, Soft Comput. 23 (2019) 627–654.
+[26] M.K. Najafabadi, A. Mohamed, C.W. Onn, An impact of time and item influencer in 
+collaborative filtering recommendations using graph-based model, Inf. Process. 
+Manag. 56 (3) (2019) 526–540.
+[27] M.K. Najafabadi, A. Mohamed, M.A. Nair, L. Balan, S.M. Tabibian, An effective 
+collaborative user model using hybrid clustering recommendation methods, Ing. 
+Syst. D. ’Inf. 26 (2) (2021).
+[28] Najafabadi, M.K., Nair, M.B., & Mohamed, A. (2021). Tag recommendation model 
+using feature learning via word embedding, in: Proceedings of the 2021 IEEE 19th 
+World Symposium on Applied Machine Intelligence and Informatics (SAMI) (pp. 
+000305-000310). IEEE.
+[29] A. Noorian, A. Harounabadi, M. Hazratifard, A sequential neural recommendation 
+system exploiting BERT and LSTM on social media posts, Complex Intell. Syst. 10 
+(1) (2024) 721–744.
+[30] M. Polignano, F. Narducci, M. De Gemmis, G. Semeraro, Towards emotion-aware 
+recommender systems: an affective coherence model based on emotion-driven 
+behaviors, Expert Syst. Appl. 170 (2021) 114382.
+[31] M. Premalatha, V. Viswanathan, L. Cepov ˇ ´
+a, Application of semantic analysis and 
+LSTM-GRU in developing a personalized course recommendation system, Appl. Sci. 
+12 (21) (2022) 10792.
+[32] Q. Chen, Z. Guo, J. Li, G. Li, Knowledge-enhanced multi-view graph neural 
+networks for session-based recommendation. In Proceedings of the 46th International 
+ACM SIGIR Conference on Research and Development in Information Retrieval (2023) 
+(pp. 352-361).
+[33] A. Salamat, X. Luo, A. Jafari, HeteroGraphRec: a heterogeneous graph-based neural 
+networks for social recommendations, Knowl. Based Syst. 217 (2021) 106817.
+[34] J. Sun, S. Mei, K. Yuan, Y. Jiang, J. Cao, Prerequisite-enhanced category-aware 
+graph neural networks for course recommendation, ACM Trans. Knowl. Discov. 
+Data 18 (5) (2024) 1–21.
+[35] L. Wang, Y. Li, W. Jing, KEIC: A tag recommendation framework with knowledge 
+enhancement and interclass correlation, Inf. Sci. 645 (2023) 119330.
+[36] S. Wu, Y. Tang, Y. Zhu, L. Wang, X. Xie, T. Tan, Session-based recommendation 
+with graph neural networks, Proc. AAAI Conf. Artif. Intell. 33 (01) (2019) 
+346–353.
+[37] Y. Xie, C. Yu, X. Jin, L. Cheng, B. Hu, Z. Li, Heterogeneous graph contrastive 
+learning for cold start cross-domain recommendation, Knowl. Based Syst. (2024) 
+112054.
+[38] P. Xu, M. Xia, L. Xiao, H. Liu, B. Liu, L. Jing, J. Yu, Textual tag recommendation 
+with multi-tag topical attention, Neurocomputing 537 (2023) 73–84.
+[39] K. Yan, Optimizing an English text reading recommendation model by int
+

@@ -29,10 +29,8 @@ def load_dataset(path):
 
 
     items_popularity = np.zeros(m_item)
+    # 只统计训练集交互，避免测试集统计信息泄露到训练/防御/检测流程
     for items in all_train_ind:
-        for item in items:
-            items_popularity[item] += 1
-    for items in all_test_ind:
         for item in items:
             items_popularity[item] += 1
 

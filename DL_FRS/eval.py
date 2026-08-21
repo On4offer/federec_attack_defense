@@ -39,5 +39,9 @@ def evaluate_ndcg(rating, ground_truth, top_k):
         if v in ground_truth:
             dcg += (1 / np.log2(2 + i))
 
+    # 防止除零错误：当没有相关物品或IDCG为0时，返回0.0
+    if idcg == 0:
+        return 0.0
+    
     ndcg = dcg / idcg
     return ndcg

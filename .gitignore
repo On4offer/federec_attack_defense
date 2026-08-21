@@ -1,0 +1,22 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Python environments / vendored deps
+DL_FRS/py_deps/
+venv_test/
+.venv/
+venv/
+environment/
+
+# IDE / editor
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Experiment / LaTeX generated logs
+*.log

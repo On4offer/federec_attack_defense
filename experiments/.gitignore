@@ -1,0 +1,9 @@
+# 忽略结果文件（如果需要版本控制，可以删除此文件）
+results/
+*.csv
+*.json
+*.txt
+
+# 但保留README
+!README.md
+

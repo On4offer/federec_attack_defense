@@ -1,0 +1,21 @@
+# 实验结果文件
+results/
+*.csv
+*.json
+*.txt
+*.tex
+
+# Python缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# IDE文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+

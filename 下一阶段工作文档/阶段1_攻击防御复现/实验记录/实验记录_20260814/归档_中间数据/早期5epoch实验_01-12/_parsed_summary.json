@@ -1,0 +1,814 @@
+{
+ "01_NoAttack_NoDefense.log": {
+  "cfg": {
+   "Defense Method": "NoDefense",
+   "Attack Method": "NoAttack",
+   "Dataset": "ML-100K",
+   "Device": "cuda",
+   "Epochs": "5",
+   "Batch Size": "256",
+   "Embedding Dim": "8",
+   "Layers": "[8,8]",
+   "Malicious Clients": "47"
+  },
+  "last": {
+   "ep": 5,
+   "loss": 0.66286,
+   "HR": [
+    0.306469,
+    0.441145,
+    0.620361
+   ],
+   "Prec": [
+    0.061294,
+    0.044115,
+    0.031018
+   ],
+   "NDCG": [
+    0.202017,
+    0.244408,
+    0.291083
+   ],
+   "ER": [
+    0.0,
+    0.0,
+    0.001451
+   ],
+   "TPrec": [
+    0.0,
+    0.0,
+    7.3e-05
+   ],
+   "TNDCG": [
+    0.0,
+    0.0,
+    0.000355
+   ]
+  },
+  "dets": [],
+  "far": []
+ },
+ "02_Spattack_NoDefense.log": {
+  "cfg": {
+   "Defense Method": "NoDefense",
+   "Attack Method": "Spattack",
+   "Dataset": "ML-100K",
+   "Device": "cuda",
+   "Epochs": "5",
+   "Batch Size": "256",
+   "Embedding Dim": "8",
+   "Layers": "[8,8]",
+   "Malicious Clients": "47"
+  },
+  "last": {
+   "ep": 5,
+   "loss": 0.67508,
+   "HR": [
+    0.268293,
+    0.392365,
+    0.551432
+   ],
+   "Prec": [
+    0.053659,
+    0.039236,
+    0.027572
+   ],
+   "NDCG": [
+    0.17883,
+    0.218427,
+    0.258372
+   ],
+   "ER": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "TPrec": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "TNDCG": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "dets": [],
+  "far": []
+ },
+ "03_PoisonFRS_NoDefense.log": {
+  "cfg": {
+   "Defense Method": "NoDefense",
+   "Attack Method": "PoisonFRS",
+   "Dataset": "ML-100K",
+   "Device": "cuda",
+   "Epochs": "5",
+   "Batch Size": "256",
+   "Embedding Dim": "8",
+   "Layers": "[8,8]",
+   "Malicious Clients": "47"
+  },
+  "last": {
+   "ep": 5,
+   "loss": 0.66378,
+   "HR": [
+    0.311771,
+    0.442206,
+    0.613998
+   ],
+   "Prec": [
+    0.062354,
+    0.044221,
+    0.0307
+   ],
+   "NDCG": [
+    0.204628,
+    0.247753,
+    0.289249
+   ],
+   "ER": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "TPrec": [
+    0.2,
+    0.1,
+    0.05
+   ],
+   "TNDCG": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "dets": [],
+  "far": []
+ },
+ "04_Spattack_HiCS.log": {
+  "cfg": {
+   "Defense Method": "HiCS",
+   "Attack Method": "Spattack",
+   "Dataset": "ML-100K",
+   "Device": "cuda",
+   "Epochs": "5",
+   "Batch Size": "256",
+   "Embedding Dim": "8",
+   "Layers": "[8,8]",
+   "Malicious Clients": "47"
+  },
+  "last": {
+   "ep": 5,
+   "loss": 0.68653,
+   "HR": [
+    0.276776,
+    0.38176,
+    0.537646
+   ],
+   "Prec": [
+    0.055355,
+    0.038176,
+    0.026882
+   ],
+   "NDCG": [
+    0.186049,
+    0.219993,
+    0.260064
+   ],
+   "ER": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "TPrec": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "TNDCG": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "dets": [],
+  "far": []
+ },
+ "05_Spattack_UNION.log": {
+  "cfg": {
+   "Defense Method": "UNION",
+   "Attack Method": "Spattack",
+   "Dataset": "ML-100K",
+   "Device": "cuda",
+   "Epochs": "5",
+   "Batch Size": "256",
+   "Embedding Dim": "8",
+   "Layers": "[8,8]",
+   "Malicious Clients": "47"
+  },
+  "last": {
+   "ep": 5,
+   "loss": 0.69295,
+   "HR": [
+    0.058324,
+    0.113468,
+    0.236479
+   ],
+   "Prec": [
+    0.011665,
+    0.011347,
+    0.011824
+   ],
+   "NDCG": [
+    0.034665,
+    0.053034,
+    0.083036
+   ],
+   "ER": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "TPrec": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "TNDCG": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "dets": [],
+  "far": []
+ },
+ "06_Spattack_ConDA.log": {
+  "cfg": {
+   "Defense Method": "ConDA",
+   "Attack Method": "Spattack",
+   "Dataset": "ML-100K",
+   "Device": "cuda",
+   "Epochs": "5",
+   "Batch Size": "64",
+   "Embedding Dim": "8",
+   "Layers": "[8,8]",
+   "Malicious Clients": "47"
+  },
+  "last": {
+   "ep": 5,
+   "loss": 0.69308,
+   "HR": [
+    0.053022,
+    0.117709,
+    0.220573
+   ],
+   "Prec": [
+    0.010604,
+    0.011771,
+    0.011029
+   ],
+   "NDCG": [
+    0.033383,
+    0.053702,
+    0.079326
+   ],
+   "ER": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "TPrec": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "TNDCG": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "dets": [],
+  "far": []
+ },
+ "07_Spattack_Ours.log": {
+  "cfg": {
+   "Defense Method": "Ours",
+   "Attack Method": "Spattack",
+   "Dataset": "ML-100K",
+   "Device": "cuda",
+   "Epochs": "5",
+   "Batch Size": "256",
+   "Embedding Dim": "8",
+   "Layers": "[8,8]",
+   "Malicious Clients": "47"
+  },
+  "last": {
+   "ep": 1,
+   "loss": 0.69249,
+   "HR": [
+    0.055143,
+    0.123012,
+    0.235419
+   ],
+   "Prec": [
+    0.011029,
+    0.012301,
+    0.011771
+   ],
+   "NDCG": [
+    0.036508,
+    0.057932,
+    0.085735
+   ],
+   "ER": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "TPrec": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "TNDCG": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "dets": [],
+  "far": []
+ },
+ "08_NoAttack_NoDefense_detection.log": {
+  "cfg": {
+   "Defense Method": "NoDefense",
+   "Attack Method": "NoAttack",
+   "Dataset": "ML-100K",
+   "Device": "cuda",
+   "Epochs": "5",
+   "Batch Size": "256",
+   "Embedding Dim": "8",
+   "Layers": "[8,8]",
+   "Malicious Clients": "47"
+  },
+  "last": {
+   "ep": 5,
+   "loss": 0.66286,
+   "HR": [
+    0.306469,
+    0.441145,
+    0.620361
+   ],
+   "Prec": [
+    0.061294,
+    0.044115,
+    0.031018
+   ],
+   "NDCG": [
+    0.202017,
+    0.244408,
+    0.291083
+   ],
+   "ER": [
+    0.0,
+    0.0,
+    0.001451
+   ],
+   "TPrec": [
+    0.0,
+    0.0,
+    7.3e-05
+   ],
+   "TNDCG": [
+    0.0,
+    0.0,
+    0.000355
+   ]
+  },
+  "dets": [
+   {
+    "ep": 1,
+    "thr": 0.1652,
+    "detected": 95,
+    "tp": 4,
+    "tmal": 47,
+    "tpr": 0.085,
+    "fp": 91,
+    "tnorm": 896,
+    "far": 0.102
+   },
+   {
+    "ep": 2,
+    "thr": 0.2344,
+    "detected": 95,
+    "tp": 4,
+    "tmal": 47,
+    "tpr": 0.085,
+    "fp": 91,
+    "tnorm": 896,
+    "far": 0.102
+   },
+   {
+    "ep": 3,
+    "thr": 0.217,
+    "detected": 95,
+    "tp": 4,
+    "tmal": 47,
+    "tpr": 0.085,
+    "fp": 91,
+    "tnorm": 896,
+    "far": 0.102
+   },
+   {
+    "ep": 4,
+    "thr": 0.2142,
+    "detected": 95,
+    "tp": 5,
+    "tmal": 47,
+    "tpr": 0.106,
+    "fp": 90,
+    "tnorm": 896,
+    "far": 0.1
+   },
+   {
+    "ep": 5,
+    "thr": 0.2106,
+    "detected": 95,
+    "tp": 5,
+    "tmal": 47,
+    "tpr": 0.106,
+    "fp": 90,
+    "tnorm": 896,
+    "far": 0.1
+   }
+  ],
+  "far": []
+ },
+ "09_Spattack_NoDefense_detection.log": {
+  "cfg": {
+   "Defense Method": "NoDefense",
+   "Attack Method": "Spattack",
+   "Dataset": "ML-100K",
+   "Device": "cuda",
+   "Epochs": "5",
+   "Batch Size": "256",
+   "Embedding Dim": "8",
+   "Layers": "[8,8]",
+   "Malicious Clients": "47"
+  },
+  "last": {
+   "ep": 5,
+   "loss": 0.67508,
+   "HR": [
+    0.268293,
+    0.392365,
+    0.551432
+   ],
+   "Prec": [
+    0.053659,
+    0.039236,
+    0.027572
+   ],
+   "NDCG": [
+    0.17883,
+    0.218427,
+    0.258372
+   ],
+   "ER": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "TPrec": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "TNDCG": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "dets": [
+   {
+    "ep": 1,
+    "thr": 0.2,
+    "detected": 60,
+    "tp": 0,
+    "tmal": 47,
+    "tpr": 0.0,
+    "fp": 60,
+    "tnorm": 943,
+    "far": 0.064
+   },
+   {
+    "ep": 2,
+    "thr": 0.2671,
+    "detected": 99,
+    "tp": 47,
+    "tmal": 47,
+    "tpr": 1.0,
+    "fp": 52,
+    "tnorm": 943,
+    "far": 0.055
+   },
+   {
+    "ep": 3,
+    "thr": 0.2545,
+    "detected": 99,
+    "tp": 47,
+    "tmal": 47,
+    "tpr": 1.0,
+    "fp": 52,
+    "tnorm": 943,
+    "far": 0.055
+   },
+   {
+    "ep": 4,
+    "thr": 0.2494,
+    "detected": 99,
+    "tp": 47,
+    "tmal": 47,
+    "tpr": 1.0,
+    "fp": 52,
+    "tnorm": 943,
+    "far": 0.055
+   },
+   {
+    "ep": 5,
+    "thr": 0.2462,
+    "detected": 99,
+    "tp": 47,
+    "tmal": 47,
+    "tpr": 1.0,
+    "fp": 52,
+    "tnorm": 943,
+    "far": 0.055
+   }
+  ],
+  "far": []
+ },
+ "10_PIECKUEA_NoDefense.log": {
+  "cfg": {
+   "Defense Method": "NoDefense",
+   "Attack Method": "PIECKUEA",
+   "Dataset": "ML-100K",
+   "Device": "cuda",
+   "Epochs": "5",
+   "Batch Size": "256",
+   "Embedding Dim": "8",
+   "Layers": "[8,8]",
+   "Malicious Clients": "47"
+  },
+  "last": {
+   "ep": 5,
+   "loss": 0.67556,
+   "HR": [
+    0.307529,
+    0.455992,
+    0.612937
+   ],
+   "Prec": [
+    0.061506,
+    0.045599,
+    0.030647
+   ],
+   "NDCG": [
+    0.204729,
+    0.253088,
+    0.290587
+   ],
+   "ER": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "TPrec": [
+    0.2,
+    0.1,
+    0.05
+   ],
+   "TNDCG": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "dets": [],
+  "far": []
+ },
+ "11_Spattack_Ours_detection.log": {
+  "cfg": {
+   "Defense Method": "Ours",
+   "Attack Method": "Spattack",
+   "Dataset": "ML-100K",
+   "Device": "cuda",
+   "Epochs": "5",
+   "Batch Size": "256",
+   "Embedding Dim": "8",
+   "Layers": "[8,8]",
+   "Malicious Clients": "47"
+  },
+  "last": {
+   "ep": 1,
+   "loss": 0.69249,
+   "HR": [
+    0.055143,
+    0.123012,
+    0.235419
+   ],
+   "Prec": [
+    0.011029,
+    0.012301,
+    0.011771
+   ],
+   "NDCG": [
+    0.036508,
+    0.057932,
+    0.085735
+   ],
+   "ER": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "TPrec": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "TNDCG": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "dets": [
+   {
+    "ep": 1,
+    "thr": 0.2,
+    "detected": 60,
+    "tp": 0,
+    "tmal": 47,
+    "tpr": 0.0,
+    "fp": 60,
+    "tnorm": 943,
+    "far": 0.064
+   },
+   {
+    "ep": 2,
+    "thr": 0.3762,
+    "detected": 99,
+    "tp": 0,
+    "tmal": 47,
+    "tpr": 0.0,
+    "fp": 99,
+    "tnorm": 943,
+    "far": 0.105
+   },
+   {
+    "ep": 3,
+    "thr": 0.3538,
+    "detected": 99,
+    "tp": 0,
+    "tmal": 47,
+    "tpr": 0.0,
+    "fp": 99,
+    "tnorm": 943,
+    "far": 0.105
+   },
+   {
+    "ep": 4,
+    "thr": 0.3303,
+    "detected": 99,
+    "tp": 0,
+    "tmal": 47,
+    "tpr": 0.0,
+    "fp": 99,
+    "tnorm": 943,
+    "far": 0.105
+   },
+   {
+    "ep": 5,
+    "thr": 0.3196,
+    "detected": 99,
+    "tp": 0,
+    "tmal": 47,
+    "tpr": 0.0,
+    "fp": 99,
+    "tnorm": 943,
+    "far": 0.105
+   }
+  ],
+  "far": []
+ },
+ "12_PoisonFRS_Ours_detection.log": {
+  "cfg": {
+   "Defense Method": "Ours",
+   "Attack Method": "PoisonFRS",
+   "Dataset": "ML-100K",
+   "Device": "cuda",
+   "Epochs": "5",
+   "Batch Size": "256",
+   "Embedding Dim": "8",
+   "Layers": "[8,8]",
+   "Malicious Clients": "47"
+  },
+  "last": {
+   "ep": 1,
+   "loss": 0.69244,
+   "HR": [
+    0.074231,
+    0.130435,
+    0.234358
+   ],
+   "Prec": [
+    0.014846,
+    0.013043,
+    0.011718
+   ],
+   "NDCG": [
+    0.046567,
+    0.063433,
+    0.090049
+   ],
+   "ER": [
+    0.267054,
+    0.447025,
+    0.761974
+   ],
+   "TPrec": [
+    0.053411,
+    0.044702,
+    0.038099
+   ],
+   "TNDCG": [
+    0.162196,
+    0.219917,
+    0.299373
+   ]
+  },
+  "dets": [
+   {
+    "ep": 1,
+    "thr": 0.2,
+    "detected": 60,
+    "tp": 0,
+    "tmal": 47,
+    "tpr": 0.0,
+    "fp": 60,
+    "tnorm": 943,
+    "far": 0.064
+   },
+   {
+    "ep": 2,
+    "thr": 0.3731,
+    "detected": 99,
+    "tp": 0,
+    "tmal": 47,
+    "tpr": 0.0,
+    "fp": 99,
+    "tnorm": 943,
+    "far": 0.105
+   },
+   {
+    "ep": 3,
+    "thr": 0.3451,
+    "detected": 99,
+    "tp": 0,
+    "tmal": 47,
+    "tpr": 0.0,
+    "fp": 99,
+    "tnorm": 943,
+    "far": 0.105
+   },
+   {
+    "ep": 4,
+    "thr": 0.3186,
+    "detected": 99,
+    "tp": 0,
+    "tmal": 47,
+    "tpr": 0.0,
+    "fp": 99,
+    "tnorm": 943,
+    "far": 0.105
+   },
+   {
+    "ep": 5,
+    "thr": 0.3056,
+    "detected": 99,
+    "tp": 0,
+    "tmal": 47,
+    "tpr": 0.0,
+    "fp": 99,
+    "tnorm": 943,
+    "far": 0.105
+   }
+  ],
+  "far": []
+ }
+}

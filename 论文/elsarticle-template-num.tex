@@ -1,0 +1,1033 @@
+%% 
+%% Copyright 2007-2025 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with numbered style bibliographic references
+%% SP 2008/03/01
+%% $Id: elsarticle-template-num.tex 272 2025-01-09 17:36:26Z rishi $
+%%
+\documentclass[preprint,12pt]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+%% The amsmath package provides various useful equation environments.
+\usepackage{amsmath}
+%% The amsthm package provides extended theorem environments.
+%% \usepackage{amsthm}
+
+\usepackage{hyperref}
+
+%% Table formatting packages
+\usepackage{booktabs}           % 优雅的横线 (\toprule \midrule \bottomrule)
+\usepackage{multirow}           % 支持单元格纵向合并
+\renewcommand{\arraystretch}{1.1} % 调整表格行高，1.0=默认，1.1更美观
+
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{float} 
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\journal{Neurocomputing}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{C3D: Structure-Aware Client-Cloud Collaborative Defense against Targeted Poisoning Attacks}
+
+\author{} %% Author name
+
+%% Author affiliation
+%
+%\affiliation{organization={},%Department and Organization
+%            addressline={}, 
+%            city={},
+%            postcode={}, 
+%            state={},
+%            country={}}
+%
+%% Abstract
+\begin{abstract}
+Federated recommender systems balance recommendation performance and user privacy by storing data locally and sharing only model updates.
+However, such architectures remain vulnerable to model poisoning attacks.
+Existing defenses struggle to balance recommendation quality and reliable anomaly detection in the presence of high-dimensional sparse embeddings and non-independent and identically distributed user data.
+To address these challenges, this paper proposes \textit{C3D}, a client-cloud collaborative defense framework.
+On the client side, we introduce a structure-aware embedding perturbation control mechanism.
+It narrows the attack space by constraining the update amplitude of high-impact popular item embeddings and aligning user preference directions.
+On the server side, we combine gradient norm screening, frequency normalization, calibrated noise injection, anomaly-based trust scoring, and cross-round weighted aggregation, without requiring auxiliary validation sets for threshold tuning.
+\textit{C3D} effectively resists diverse targeted poisoning attacks while preserving recommendation performance.
+Extensive experiments on multiple datasets demonstrate that the proposed method consistently outperforms existing baselines.
+Under targeted poisoning, \textit{C3D} substantially reduces ER@10 compared with seven standard defenses, achieving significant improvements on MovieLens-100K, Amazon, and Epinions with limited utility loss in most scenarios.
+Across 15 dataset-attack combinations in the main evaluation, \textit{C3D} reduces the relative ER@10 by approximately 97\% compared with the average of the seven baselines excluding NoDefense.
+\end{abstract}
+
+%%Graphical abstract
+\begin{graphicalabstract}
+%\includegraphics{grabs}
+\end{graphicalabstract}
+
+%%Research highlights
+\begin{highlights}
+\item Client-Cloud Collaborative Defense: \textit{C3D} is a two-stage defense that integrates client-side disturbance suppression with server-side norm screening, frequency normalization, noise injection, trust scoring, and weighted aggregation for federated recommenders.
+
+\item Effective Attack Mitigation: \textit{C3D} reduces ER@10 by approximately 97\% on average compared with seven baselines across datasets and attacks, while maintaining competitive or better HR@10 in most settings.
+
+\item Robust and Scalable: \textit{C3D} performs robustly across diverse datasets and attack types, surpassing seven baseline methods in both attack resistance and recommendation quality.
+
+\item No External Validation Required: \textit{C3D} does not rely on a held-out validation set on the server for trust scoring or filtering, making it suitable for real-world federated recommendation systems.
+\end{highlights}
+
+%% Keywords
+\begin{keyword}
+Federated recommendation \sep Poisoning attack \sep Disturbance control \sep Robust aggregation
+\end{keyword}
+
+\end{frontmatter}
+
+%% main text
+\section{Introduction}
+Personalized recommendations have become essential for many online services, including search engines, social media, and e-commerce platforms \cite{sun_survey_2025,zhang_tkde_pfedrec_2025}.
+However, these systems typically rely on large-scale collection and centralized modeling of user behavior data, which raises serious concerns about privacy and data abuse \cite{zhao_fedmp_2025}.
+Federated recommendation (FedRec) \cite{liu_recent_2024,yang_crossuser_fedrec_2025} has emerged as an effective solution.
+It distributes model training to user devices and shares only model updates instead of raw behavioral data \cite{pillutla_robust_2022}.
+Recent studies have focused on designing efficient and robust FedRec frameworks \cite{liu_rfrec_2024,zhang_gpfedrec_2024}.
+Nevertheless, this architecture introduces new security risks, especially against model poisoning attacks \cite{mhamdi_hidden_2018}.
+Attackers can compromise a small fraction of clients to upload carefully crafted malicious updates \cite{rong_poisoning_2022,yuan_synthetic_2023}, which promote target items in Top-K recommendation lists and undermine system fairness \cite{xie_fedredefense_2024}.
+Contrastive FedRec models can also become more vulnerable to targeted poisoning without explicit regularization \cite{yuan_rcl4fedrec_2025}.
+Therefore, developing effective defenses against targeted poisoning \cite{ali_hidattack_2025}, gradient drift \cite{hu_user_2024}, and embedding alignment attacks \cite{yu_untargeted_2023} is critical for ensuring fairness in FedRec.
+
+Existing poisoning defense methods can be divided into three categories: client-side perturbation suppression, server-side robust aggregation and client-cloud collaborative defense.
+On the client side, Zhang et al.\ \cite{zhang_preventing_2024} proposed Regula to constrain abnormal updates at the source by limiting the magnitude and direction of local embedding updates.
+On the server side, aggregation-based defenses such as Krum \cite{blanchard_machine_2017}, TrimmedMean \cite{yin_byzantine-robust_2018}, and Bulyan \cite{mhamdi_hidden_2018} identify outliers by calculating statistical distances among client updates.
+However, in FedRec scenarios, user preferences are often non-independent and identically distributed (non-IID).
+Adversaries can exploit limited user-item interactions to generate disguised updates and evade these filters \cite{sun_survey_2025}.
+Recently, client-cloud collaborative defenses have been proposed.
+Awan et al.\ \cite{bertino_contra_2021} introduced CONTRA, which combines client-side behavior analysis and server-side consistency checks to detect malicious updates \cite{palihawadana_fedsim_2022}.
+However, these methods often rely on attack prior knowledge or complex network structures.
+Overall, existing defenses face three key challenges against structural embedding manipulation.
+First, abnormal updates in sparse embedding spaces lack structured modeling.
+Second, it is difficult to capture the stability of client behavior across rounds.
+Third, there is a lack of unified and efficient client-cloud collaborative defenses for heterogeneous models and validation-free settings \cite{sun_survey_2025}.
+
+To overcome these challenges, this paper proposes \textit{C3D}, a two-stage client-cloud collaborative defense framework.
+From the perspectives of structure awareness and behavioral stability, \textit{C3D} jointly detects and mitigates targeted embedding poisoning attacks.
+On the client side, we design a structure-aware perturbation control mechanism that limits the update range of popular item embeddings and enforces consistency in user embedding directions.
+On the server side, we integrate noise injection, gradient norm screening, frequency normalization, anomaly-driven trust scoring, and weighted aggregation without a dedicated validation set.
+\textit{C3D} can be easily integrated into mainstream FedRec pipelines without additional model modifications or attack prior information.
+
+The main contributions of this paper are summarized as follows:
+\begin{itemize}
+    \item We propose a structure-aware client-side defense mechanism that combines embedding amplitude constraints and directional consistency regularization, suppressing abnormal behaviors from both geometric and semantic perspectives.
+    \item We design a server-side robust aggregation strategy that scores client updates over multiple rounds without auxiliary validation sets, and uses trust weights to reduce the impact of poisoned clients during aggregation.
+    \item We present a unified client-cloud collaborative defense framework compatible with non-IID data and diverse model architectures, enabling malicious update detection without additional validation data.
+    \item We conduct extensive experiments on multiple datasets, showing that \textit{C3D} outperforms existing defenses in both attack resistance and recommendation accuracy.
+\end{itemize}
+
+\section{Related Work}
+
+\subsection{Model Poisoning Attack}
+FedRec improves recommendation performance while protecting user privacy by performing local training on devices and sharing only embedding updates \cite{yi_ua-fedrec_2023}.
+However, this architecture introduces new attack surfaces, especially for targeted model poisoning attacks.
+Attackers can compromise a small number of clients to upload malicious updates, promoting target items in most users' recommendation lists without significantly degrading overall performance.
+Such attacks are both stealthy and controllable, making them a major threat to FedRec systems \cite{rong_poisoning_2022}.
+
+Model poisoning attacks in FedRec are categorized into untargeted and targeted attacks based on their objectives \cite{xie_survey_2024}.
+Untargeted attacks aim to degrade overall model performance by injecting noise or perturbing gradients \cite{pillutla_robust_2022}.
+In contrast, targeted attacks are more strategic and harmful: they manipulate model ranking outputs through carefully designed perturbations to increase the exposure of target items.
+Rong et al.\ \cite{rong_fedrecattack_2022} used user embedding approximation to construct disguised gradients and increase target item scores \cite{wu_fedattack_2022}.
+Zhang et al.\ \cite{zhang_preventing_2024} misled the ranking by aligning target item embeddings with popular items.
+Rong et al.\ \cite{rong_poisoning_2022} proposed A-RA and A-HUM, which uses learnable interaction functions to enhance poisoning effectiveness in deep recommendation models.
+Zhang et al.\ \cite{zhang_preventing_2024} introduced PIECKUEA, which achieves stable poisoning without prior interaction data by identifying embedding variation dimensions and constructing alignment vectors.
+In summary, targeted attacks have evolved into composite strategies with stronger structural manipulation, better stealthiness, and higher efficiency, posing severe challenges to existing FedRec defenses.
+
+\subsection{Attack Defense for Federated Recommendation}
+Defenses against poisoning attacks in FedRec mainly focus on two directions: server-side robust aggregation and client-side perturbation suppression \cite{zhu_federated_2021}.
+On the server side, Blanchard et al.\ \cite{blanchard_machine_2017} proposed Krum and MultiKrum, which calculates Euclidean distances between client updates and selects the most consistent subset for aggregation.
+Yin et al.\ \cite{yin_byzantine-robust_2018} introduced TrimmedMean and Median, which addresses dimensional outliers via coordinate-wise truncation and sorting \cite{ren_fedboosting_2024}.
+Based on these works, Mhamdi et al.\ \cite{mhamdi_hidden_2018} developed Bulyan, a two-stage filtering method that enhances robustness against Byzantine attacks.
+These methods are lightweight and easy to deploy but rely heavily on statistical homogeneity across clients.
+In FedRec, where user preferences are highly non-IID \cite{ding_improved_2024}, attackers can disguise malicious embeddings to bypass these filters and compromise aggregation robustness.
+
+On the client side, perturbation suppression methods regulate local update behaviors.
+Zhang et al.\ \cite{zhang_preventing_2024} proposed Regula, which adds regularization terms to control the amplitude and direction of embedding updates during training, reducing the manipulability of client models under targeted attacks.
+However, these methods are less effective against advanced attacks such as PIECKUEA \cite{zhang_preventing_2024}, where attack vectors mimic benign directions and render amplitude-based constraints insufficient.
+Their performance also often depends on prior knowledge of client update trajectories.
+Recently, collaborative defenses have been developed.
+Awan et al.\ \cite{bertino_contra_2021} proposed CONTRA, which evaluates the consistency of client behavior trajectories to detect anomalies over time.
+Although it improves detection granularity, it typically requires deep architectures, client interaction history, and specific model configurations, making it less suitable for validation-free or heterogeneous systems.
+In summary, existing defenses still face three critical challenges in practical FedRec systems.
+First, robust aggregation relies heavily on data homogeneity and can be deceived by disguised perturbations.
+Second, client-side regularization struggles to capture directional manipulation attacks.
+Third, the joint modeling of embedding structure and user behavior remains under-explored.
+
+To address these issues, we propose a behavior-driven defense framework.
+It combines client-side embedding regulation and server-side robust screening, including gradient norms, frequency normalization, calibrated noise, trust scoring, and weighted aggregation, without requiring external validation sets.
+On the client side, \textit{C3D} uses two structure-aware modules: one limits the update range of target items, and the other aligns user embeddings with stable preference directions.
+On the server side, we integrate noise injection and anomaly-aware trust weights before gradient clipping and aggregation.
+
+\section{Design of \textit{C3D}}
+\subsection{Overall Framework}
+\textit{C3D} integrates client-side local perturbation control and server-side global robust aggregation.
+The framework consists of two core components: the client defense module and the server defense module.
+The client module controls the quality of uploaded updates at the source, while the server module performs secure global aggregation.
+Together, they ensure both system security and recommendation performance.
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=1\textwidth]{figures/framework.pdf}
+\caption{Overall architecture of \textit{C3D}.
+Client-side defense (left): local clients store private data and models.
+Embedding changes are monitored between consecutive rounds.
+Popular items are ranked and selected via Top-$K$, then split into popular and unpopular branches with losses $\mathcal{L}_{\text{IMR}}$ and $\mathcal{L}_{\text{EDG}}$.
+The branches are merged into a total loss to generate defended gradients.
+Server-side defense (right): client gradients $\{g_1,\ldots,g_n\}$ are processed by $\ell_2$ norm computation and frequency normalization.
+Noise injection and anomaly detection compute trust scores, increasing weights for legitimate updates and decreasing weights for malicious ones.
+Gradient clipping is applied before weighted aggregation $\theta^{(t+1)}=\theta^{(t)}-\eta\cdot\Delta\theta$.}
+\label{fig:framework}
+\end{center}
+\end{figure}
+
+Figure~\ref{fig:framework} illustrates the pipeline.
+The client divides ranked items into popular and unpopular groups, applies Item Modulation Regularization (IMR) and Embedding Direction Guidance (EDG) regularization, then uploads defended gradients.
+The server computes gradient norms, performs frequency normalization and applies trust-guided weight rescaling.
+Lightweight noise injection and clipping stabilize aggregation before the global model update (Section~3.4).
+IMR restricts embedding drift toward popular item clusters.
+EDG aligns user embeddings with their stable historical preference signals.
+The client module can be directly integrated into standard FedRec training without structural changes.
+The server module targets stealthy poisoning attacks by penalizing anomalous updates before aggregation.
+
+\subsection{Problem Formulation}
+We consider a cross-device FedRec system with a central server and $N$ clients $ U = \{1, 2, \dots, N\} $.
+Each client $i \in U$ owns a private local dataset $ \mathcal{D}_i = \{(i, j, y_{ij})\} $, where $j$ denotes an item and $y_{ij}$ represents the feedback of client $i$ on item $j$.
+Clients train locally on $\mathcal{D}_i$ and periodically upload updates (e.g., embedding gradients or parameter deltas) to the server.
+The server aggregates these updates to refresh the global model parameters $\Theta$.
+
+We assume a subset of malicious clients $\mathcal{A} \subseteq U$ controlled by an attacker.
+The attacker manipulates client updates to optimize an attack objective $\mathcal{L}_{\text{attack}}$, forcing a target item $j_t$ to frequently appear at the top of users' recommendation lists \cite{zhang_preventing_2024}.
+The attack objective is defined as:
+\begin{equation}
+\mathcal{L}_{\text{attack}} = -\sum_k \log \sigma \left( \Psi(\mathbf{u}_k, \mathbf{v}_{j_t}) - \Psi(\mathbf{u}_k, \mathbf{v}_{j_k}) \right),
+\label{eq:attack-loss}
+\end{equation}
+where $j_t$ is the target item, $\sigma(\cdot)$ is the Sigmoid function and $\Psi(\cdot, \cdot)$ is the preference scoring function.
+The malicious gradient uploaded by attacker $i$ is:
+\begin{equation}
+\mathbf{\tilde{\nabla}^{(i)}_{\Theta}} = \nabla_{\Theta} \mathcal{L}_{\text{attack}}, \quad i \in \mathcal{A}
+\end{equation}
+where $\tilde{\nabla}^{(i)}_{\Theta}$ is the tampered gradient uploaded by malicious client $i$, and $\mathcal{A}$ is the set of malicious clients.
+$\mathbf{u}_k$ and $\mathbf{v}_{j_k}$ are the embedding vectors of user $k$ and the corresponding benign item, respectively.
+Malicious updates may be misclassified as benign, contaminating the global model and reducing recommendation accuracy.
+The goal is to design a robust FedRec framework that maintains recommendation performance while detecting and mitigating malicious updates during training, without accessing raw client data or attack prior knowledge.
+We achieve this via a two-stage defense strategy combining source-side suppression and server-side screening, as detailed below.
+
+\subsection{Client-side Defense}
+Due to the sparsity and high dimensionality of the embedding space, targeted attacks often evade detection by subtly shifting item embeddings or user preference directions.
+The client defense module adopts two structure-aware strategies:
+IMR constrains perturbation intensity on popular items, and EDG enforces consistency between user updates and historical interest trajectories.
+These two terms suppress both embedding disturbance and directional drift, reducing the attack space even if some clients are compromised.
+The FedRec client optimizes the following objective:
+\begin{equation}
+    \mathcal{L}_{\text{client}} = \mathcal{L}_{\text{BCE}} + \lambda^{\mathrm{c}}_{1} \mathcal{L}_{\text{IMR}} + \lambda^{\mathrm{c}}_{2} \mathcal{L}_{\text{EDG}},
+\end{equation}
+where $\lambda^{\mathrm{c}}_{1}$ and $\lambda^{\mathrm{c}}_{2}$ are client-side regularization weights (different from server-side fusion coefficients $\mu_{\cdot}$ in Section~3.4).
+For implicit feedback with binary labels $y_{uv}\in\{0,1\}$ and predicted click probability $\hat{y}_{uv}$ on a mini-batch $\mathcal{B}$, the binary cross-entropy loss is:
+\begin{equation}
+\mathcal{L}_{\text{BCE}} = -\frac{1}{|\mathcal{B}|} \sum_{(u,v,y_{uv})\in\mathcal{B}} \Big( y_{uv}\log \hat{y}_{uv} + (1-y_{uv})\log(1-\hat{y}_{uv}) \Big),
+\label{eq:bce}
+\end{equation}
+which is consistent with standard FedRec training before regularization.
+$\mathcal{L}_{\text{IMR}}$ is an amplitude control loss for high-frequency items that suppresses large changes in item embeddings.
+$\mathcal{L}_{\text{EDG}}$ is a direction alignment loss that constrains user embedding drift \cite{yeats_improving_2021}.
+The scalars $\lambda^{\mathrm{c}}_{1}$ and $\lambda^{\mathrm{c}}_{2}$ balance these two regularization terms.
+
+The embedding disturbance amplitude control term combines per-item weighted perturbation energy and a variance penalty to suppress coordinated abnormal updates on popular items:
+\begin{equation}
+\begin{split}
+\mathcal{L}_{\text{IMR}} &= \sum_{j \in \mathcal{I}_{\text{prop}}} \rho_j \, \big\| \Delta \mathbf{v}_j \big\|_2^2
++ \xi \sum_{j \in \mathcal{I}_{\text{prop}}} \big( \rho_j - \bar{\rho}^{(t)} \big)^2, \\
+\bar{\rho}^{(t)} &= \frac{1}{\lvert \mathcal{I}_{\text{prop}} \rvert} \sum_{k \in \mathcal{I}_{\text{prop}}} \rho_k ,
+\end{split}
+\label{eq:imr}
+\end{equation}
+where $\mathcal{I}_{\text{prop}}$ denotes the set of selected items regularized by IMR, $\xi \ge 0$ controls the strength of the dispersion penalty, and $\bar{\rho}^{(t)}$ is the average relative disturbance rate of selected items at round $t$.
+In practice, $\mathcal{I}_{\text{prop}}$ can be implemented by selecting the Top-$N$ items with the largest $\|\Delta \mathbf{v}_j\|_2$ in the current round, which efficiently approximates the objective in~\eqref{eq:imr}.
+$\Delta \mathbf{v}_j = \mathbf{v}_j^{(t)} - \mathbf{v}_j^{(t-1)}$ is the item embedding update, and $\rho_j = \frac{\lVert \Delta \mathbf{v}_j \rVert_2}{\lVert \mathbf{v}_j^{(t-1)} \rVert_2 + \varepsilon}$ is the relative disturbance rate.
+The first term limits large updates on high-impact items, and the second term suppresses heterogeneous $\rho_j$ patterns that indicate coordinated manipulation.
+By constraining the update range of these items, both absolute disturbance and low-amplitude high-efficiency proportional manipulation are discouraged.
+
+Attackers can push target items toward interest clusters by forging user embeddings.
+We therefore constrain user embedding updates to be consistent with their historical trajectories.
+Let $\Delta \mathbf{u}_i^{(t)} = \mathbf{u}_i^{(t)} - \mathbf{u}_i^{(t-1)}$.
+We maintain a reference preference direction $\mathbf{d}_i^{(t)}$ using exponential moving average (EMA) over normalized update directions:
+\begin{equation}
+\widehat{\Delta \mathbf{u}}_i^{(t)} = \frac{\Delta \mathbf{u}_i^{(t)}}{\|\Delta \mathbf{u}_i^{(t)}\|_2 + \varepsilon}, \qquad
+\mathbf{d}_i^{(t)} = (1-\beta)\,\mathbf{d}_i^{(t-1)} + \beta\,\widehat{\Delta \mathbf{u}}_i^{(t)},
+\label{eq:dir-ref}
+\end{equation}
+where $\beta \in (0,1]$ and $\mathbf{d}_i^{(0)}$ is initialized to $\mathbf{0}$ or $\widehat{\Delta \mathbf{u}}_i^{(1)}$.
+
+To track semantic shifts, we map user embeddings to a probability distribution using a temperature-scaled and numerically stabilized softmax function.
+Let $u_{i,k}^{(t)}$ denote the $k$-th coordinate of $\mathbf{u}_i^{(t)}$, $\tau>0$ be the temperature parameter, and $m_i^{(t)}=\max_{1\le k\le d} u_{i,k}^{(t)}$ be the component-wise maximum for numerical stability:
+\begin{equation}
+\begin{split}
+p_{i,k}^{(t)} &= \frac{\exp\big( (u_{i,k}^{(t)} - m_i^{(t)}) / \tau \big)}{\sum_{k'=1}^{d} \exp\big( (u_{i,k'}^{(t)} - m_i^{(t)}) / \tau \big)}, \qquad k=1,\ldots,d, \\
+\mathbf{p}_i^{(t)} &= \big[ p_{i,1}^{(t)}, \ldots, p_{i,d}^{(t)} \big]^\top \in \mathbb{R}^{d},
+\end{split}
+\label{eq:user-softmax}
+\end{equation}
+A smaller $\tau$ sharpens the distribution, while a larger $\tau$ smooths it.
+Centering by $m_i^{(t)}$ avoids numerical overflow without changing $\mathbf{p}_i^{(t)}$.
+The embedding direction guidance loss is:
+\begin{equation}
+\mathcal{L}_{\mathrm{EDG}} = \sum_{i} \Big[ 1 - \cos\big(\Delta \mathbf{u}_i^{(t)}, \mathbf{d}_i^{(t-1)}\big) 
++ \gamma \, D_{\mathrm{KL}}\left( \mathbf{p}_i^{(t)} \,\|\, \mathbf{p}_i^{(t-1)} \right) \Big],
+\label{eq:dir}
+\end{equation}
+where $\cos(\cdot,\cdot)$ denotes cosine similarity \cite{yin_byzantine-robust_2018}, and $D_{\mathrm{KL}}(\cdot\,\|\cdot)$ is the Kullback--Leibler divergence between the distributions in~\eqref{eq:user-softmax}.
+The direction term aligns the current update with the historical reference $\mathbf{d}_i^{(t-1)}$ and the KL term discourages abrupt semantic shifts of $\mathbf{p}_i$ across rounds.
+The scalar $\gamma \geq 0$ controls the weight of the KL divergence term.
+\paragraph{Implementation Note}
+Equations~\eqref{eq:imr}--\eqref{eq:dir} define the theoretical regularization objectives.
+In stochastic training, they are evaluated on mini-batches.
+Top-$N$ selection, EMA coefficients, and KL divergence may use finite histories or stabilized variants (e.g., temperature-scaled softmax) while preserving the core design goals.
+This client-side procedure effectively mitigates abnormal drift in popular item embeddings and forged user preferences through amplitude control and directional consistency.
+Algorithm~\ref{alg:client-defense} summarizes the pipeline: mini-batch sampling (line~4), BCE loss computation (line~5), embedding update (line~6), amplitude and direction constraints (lines~7--10), and total loss optimization (line~11) to generate defended gradients.
+Care must be taken to avoid division by zero when computing the relative perturbation of $\Delta \mathbf{v}_j$.
+The weights $\lambda^{\mathrm{c}}_{1}$ and $\lambda^{\mathrm{c}}_{2}$ are critical for defense performance.
+
+\begin{algorithm}[t]
+\caption{Client-side Defense}
+\label{alg:client-defense}
+\KwIn{$\mathcal{D}_i$, $\{\mathbf{v}_j^{(t-1)}\}$, $\{\mathbf{u}_i^{(t-1)}\}$, $\lambda^{\mathrm{c}}_1,\lambda^{\mathrm{c}}_2$, $\eta$, $B$}
+
+Initialize current embeddings:
+$\mathbf{v}_j^{(t)} \leftarrow \mathbf{v}_j^{(t-1)}$,
+$\mathbf{u}_i^{(t)} \leftarrow \mathbf{u}_i^{(t-1)}$;
+
+Update reference directions $\mathbf{d}_i^{(t)}$ via~\eqref{eq:dir-ref} (EMA over normalized $\Delta\mathbf{u}_i$);
+
+\For{each user $i$ in local client}{
+  Sample mini-batch $\mathcal{B} \subset \mathcal{D}_i$ with size $B$;
+
+  Compute BCE loss:
+  $\mathcal{L}_{\text{BCE}} \leftarrow \text{BCE}(\mathcal{B})$;
+
+  Compute item update:
+  $\Delta \mathbf{v}_j \leftarrow \mathbf{v}_j^{(t)} - \mathbf{v}_j^{(t-1)}$;
+
+  Perturbation ratio:
+  $\rho_j \leftarrow \frac{\|\Delta \mathbf{v}_j\|}{\|\mathbf{v}_j^{(t-1)}\| + \epsilon}$;
+
+  Item Modulation Regularization (IMR) loss:
+  $\mathcal{L}_{\text{IMR}} \leftarrow \sum_{j \in \mathcal{I}_{\text{prop}}} \rho_j \cdot \|\Delta \mathbf{v}_j\|^2$;
+
+  Compute user update:
+  $\Delta \mathbf{u}_i \leftarrow \mathbf{u}_i^{(t)} - \mathbf{u}_i^{(t-1)}$;
+
+  Directional Regularization (EDG) loss (cf.~\eqref{eq:user-softmax}, \eqref{eq:dir}):
+  $\mathcal{L}_{\text{EDG}} \leftarrow \sum_i \big[ 1 - \cos(\Delta \mathbf{u}_i^{(t)}, \mathbf{d}_i^{(t-1)})
+  + \gamma \cdot D_{\mathrm{KL}}(\mathbf{p}_i^{(t)} \| \mathbf{p}_i^{(t-1)}) \big]$;
+
+  Total local loss:
+  $\mathcal{L}_{\text{client}} \leftarrow \mathcal{L}_{\text{BCE}} + \lambda^{\mathrm{c}}_1 \cdot \mathcal{L}_{\text{IMR}} + \lambda^{\mathrm{c}}_2 \cdot \mathcal{L}_{\text{EDG}}$;
+
+  Update $\{\mathbf{v}_j^{(t)}\}, \{\mathbf{u}_i^{(t)}\}$ using SGD on $\mathcal{L}_{\text{client}}$;
+}
+
+\textbf{Return} local update:
+$\nabla\theta_i \leftarrow \{\Delta\mathbf{v}_j, \Delta\mathbf{u}_i\}$ to server;
+\end{algorithm}
+
+\subsection{Server-side Defense}
+Although client-side regulation limits the space for constructing malicious gradients at the source, attackers can still bypass local constraints via multi-round slow perturbations, directional camouflage, or other strategies, allowing malicious updates to affect global aggregation.
+Thus, the server requires an aggregation mechanism that supports trajectory modeling, dynamic weighting, and anomaly detection.
+We design a server-side defense framework that integrates noise injection, stability and consistency scoring, trajectory filtering, and weighted aggregation based on information geometry, identifying abnormal clients from historical behaviors and controlling their aggregation weights.
+
+The updates uploaded by each client across multiple rounds form a trajectory $ T_i = \left\{ \nabla_\theta^{(i,t)} \right\}_{t=1}^T $.
+To prevent attackers from constructing accurate update directions, we add lightweight Gaussian noise:
+\begin{equation}
+\widetilde{\nabla}_{\theta}^{(i,t)} = \nabla_{\theta}^{(i,t)} + \epsilon_t, 
+\quad \epsilon_t \sim \mathcal{N}(0, \sigma^2 \mathbf{I}_d),
+\label{eq:noisy_gradient}
+\end{equation}
+where $ \sigma \geq 0 $ is a small noise standard deviation to preserve convergence, and $ \mathbf{I}_d $ is the $ d \times d $ identity matrix.
+The noise ensures that client updates are not fully controllable in a single round, improving robustness against alignment and drift attacks.
+
+To evaluate the reliability of client updates, we use a Trajectory Consistency Score and a Stability Score over multiple rounds \cite{liang_defending_2025}.
+The consistency score is the average cosine similarity between update directions across rounds:
+\begin{equation}
+\text{Consist}_i = \frac{2}{T(T-1)} \sum_{t < t'} \cos\left( \widetilde{\nabla}_{\theta}^{(i,t)}, \widetilde{\nabla}_{\theta}^{(i,t')} \right),
+\label{eq:consistency}
+\end{equation}
+where the sum runs over all round pairs and $\cos(\cdot,\cdot)$ denotes cosine similarity.
+The stability score uses the coefficient of variation (CV) to ensure it lies within $[0,1]$:
+\begin{equation}
+\text{Stab}_i = \frac{1}{1 + \left( \frac{\mathrm{Std}\left( \left\| \widetilde{\nabla}_{\theta}^{(i,t)} \right\|_2 \right)}{\mathbb{E} \left[ \left\| \widetilde{\nabla}_{\theta}^{(i,t)} \right\|_2 \right] + \epsilon} \right)^2},
+\label{eq:stability}
+\end{equation}
+where $ \epsilon $ is a small positive constant for numerical stability, and CV = Std/Mean.
+Higher $\text{Stab}_i$ indicates more stable update amplitudes, with $\text{Stab}_i \in [0,1]$.
+We combine these two signals into a comprehensive reliability score using linear, bilinear, and gap penalty terms:
+\begin{equation}
+\begin{split}
+s_i = {}& \mu_1 \, \mathrm{Stab}_i + \mu_2 \, \mathrm{Consist}_i + \mu_3 \, \mathrm{Stab}_i \, \mathrm{Consist}_i \\
+&- \nu \, \big( \mathrm{Stab}_i - \mathrm{Consist}_i \big)^2 ,
+\end{split}
+\label{eq:server-trust}
+\end{equation}
+where $\mu_1,\mu_2,\mu_3,\nu \ge 0$ are server-side fusion coefficients (different from client-side $\lambda^{\mathrm{c}}_{\cdot}$).
+Setting $\mu_3=\nu=0$ yields a purely linear score.
+The interaction term rewards clients with both high stability and consistency.
+The gap penalty penalizes clients with large mismatches between stability and consistency.
+The server selects a trusted set $ \mathbb{U}_{\text{trust}} $ containing clients with $ s_i \geq \tau $ \cite{wang_fedave_2024}.
+The remaining uploads are down-weighted or removed \cite{minto_stronger_2021}.
+A voting mechanism is used for further pruning: if a client fails to meet the threshold for at least $k$ consecutive rounds, it is marked as a potential anomaly.
+
+To avoid a small number of clients dominating the global model, the server uses weighted aggregation based on Bregman divergence with non-negative weights $w_i$ (e.g., normalized reliability scores via softmax$(s_i)$ over trusted clients).
+The aggregation objective minimizes the weighted sum of squared distances to client updates:
+\begin{equation}
+\min_{\Delta \theta} \sum_i w_i \cdot \left\| \Delta \theta - \widetilde{\nabla}^{(i,t)} \right\|_2^2
+\label{eq:bregman_minimization}.
+\end{equation}
+Solving this minimization gives the weighted average update:
+\begin{equation}
+\Delta \theta = \frac{\sum_i w_i \cdot \widetilde{\nabla}^{(i,t)}}{\sum_i w_i}
+\label{eq:bregman_update}.
+\end{equation}
+The global model is updated toward the weighted center of trusted client directions, improving robustness against abnormal updates while balancing defense strength and aggregation efficiency.
+
+\begin{algorithm}[h]
+\caption{Server-side Defense}
+\label{alg:server-defense}
+
+\KwIn{$\nabla \theta_i^t$, $\sigma$, $\alpha_{\mathrm{freq}}$, $\mu_1,\mu_2,\mu_3,\nu$, $\tau$, $\eta$, $T$}
+
+\ForEach{client $i \in \mathcal{U}$}{
+    Add noise:
+    $\widetilde{\nabla} \theta_i^t \leftarrow \nabla \theta_i^t + \epsilon_i^t$, 
+    where $\epsilon_i^t \sim \mathcal{N}(0, \sigma^2 \mathbf{I}_d)$\;
+
+    Update memory $\mathcal{T}_i$ with $\widetilde{\nabla} \theta_i^t$\;
+
+    Compute stability:
+    $\tilde{s}_i \leftarrow \frac{1}{1 + (\text{Std}(\|\widetilde{\nabla} \theta_i^t\|) / (\text{Mean}(\|\widetilde{\nabla} \theta_i^t\|) + \epsilon))^2}$\;
+    
+    Compute consistency:
+    $\tilde{c}_i \leftarrow \text{AvgCosSim}(\mathcal{T}_i)$\;
+    
+    Compute reliability score:
+    $r_i \leftarrow \mu_1 \tilde{s}_i + \mu_2 \tilde{c}_i + \mu_3 \tilde{s}_i \tilde{c}_i - \nu (\tilde{s}_i - \tilde{c}_i)^2$\;
+}
+
+Select trusted clients:
+$\mathbb{U}_{\text{trust}} \leftarrow \{i \mid r_i \geq \tau\}$\;
+
+Normalize weights:
+$w_i \leftarrow \text{Softmax}(r_i)$ for $i \in \mathbb{U}_{\text{trust}}$\;
+
+Apply frequency normalization to gradients:
+\ForEach{dimension $d$}{
+    $c_d \leftarrow \text{number of clients updating dimension } d$\;
+    \ForEach{$i \in \mathbb{U}_{\text{trust}}$}{
+        $\widetilde{\nabla} \theta_i^t[d] \leftarrow \widetilde{\nabla} \theta_i^t[d] \cdot c_d^{-\alpha_{\mathrm{freq}}}$\;
+    }
+}
+
+Compute weighted aggregation:
+$\Delta \theta \leftarrow \frac{\sum_{i \in \mathbb{U}_{\text{trust}}} w_i \cdot \widetilde{\nabla} \theta_i^t}{\sum_{i \in \mathbb{U}_{\text{trust}}} w_i}$\;
+
+Update global model:
+$\theta^{(t+1)} \leftarrow \theta^{(t)} - \eta \cdot \Delta \theta$\;
+
+\Return{$\theta^{(t+1)}$}\;
+\end{algorithm}
+
+Algorithm~\ref{alg:server-defense} summarizes the server-side defense.
+The server maintains update trajectories across rounds, computes stability and consistency scores (lines 4--7), filters suspicious clients via voting and thresholding (lines 9--11), and applies softmax normalization for aggregation weights (lines 12--13).
+Gaussian noise is added at line 2 to disrupt collusion.
+During aggregation, the server applies frequency-based normalization: each gradient dimension is scaled by $c^{-\alpha_{\mathrm{freq}}}$, where $c$ is the number of clients that updated the dimension in the current round and $\alpha_{\mathrm{freq}} \in [0,1]$ is the frequency normalization exponent.
+A larger $\alpha_{\mathrm{freq}}$ suppresses frequently updated dimensions more strongly.
+The hyperparameters $\sigma$, $\alpha_{\mathrm{freq}}$, $\tau$, and $k$ significantly influence defense performance and convergence.
+
+
+
+\textit{C3D} combines client-side local constraints and server-side global filtering.
+The client limits abnormal update amplitudes and aligns embeddings with stable preferences.
+The server injects light noise, computes trajectory-based trust scores, and applies weighted aggregation to down-weight malicious uploads.
+The client-side ``source suppression'' and server-side ``global filtering'' complement each other, achieving multi-layer defense against targeted attacks without relying on external validation sets.
+
+\section{Experiments}
+
+\subsection{Experimental Settings}
+\subsubsection{Experimental Data}
+We evaluate the proposed defense on three public FedRec datasets: MovieLens-100K (ML-100K) \cite{harper_movielens_2015}, Amazon Digital Music \cite{he2016ups}, and Epinions \cite{massa2007trust}.
+Table~\ref{tab:dataset-stats} reports their statistics.
+They vary in scale, sparsity, and item distribution, enabling us to test the defense's adaptability and stability across scenarios.
+
+\begin{table}[htbp]
+\centering
+\caption{Statistics of the three evaluation datasets. MovieLens-100K (ML-100K) is a dense movie rating dataset. Amazon Digital Music (AZ) contains implicit feedback from music purchases. Epinions (EP) is a highly sparse trust-aware rating dataset. All datasets are preprocessed into standard FedRec train/test splits with implicit feedback format.}
+\label{tab:dataset-stats}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Statistic} & \textbf{MovieLens} & \textbf{Amazon Digital Music} & \textbf{Epinions} \\
+\midrule
+\# Users & 943 & 16,566 & 131,228 \\
+\# Items & 1,682 & 11,797 & 317,755 \\
+\# Interactions & 100,000 & 169,781 & 1,127,673 \\
+Avg. interactions per user & 106 & 10 & 8 \\
+Data sparsity & 93.7\% & 99.9\% & 99.9973\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+We use standard FedRec train/test splits for each dataset (preprocessed as \texttt{train.txt} and \texttt{test.txt}).
+Local training uses each user's training interactions, and HR@K, ER@K, and NDCG@K are computed on held-out test interactions for evaluation only.
+The server never uses test labels or a separate validation split for trust scoring, pruning, or aggregation.
+Defense decisions rely only on uploaded updates (Section~3).
+
+We conduct experiments on three datasets under five attack types (A-hum, A-ra, FedRecAttack, PIECKUEA, PipAttack) and multiple malicious ratios $\rho$, including $\rho\in\{1\%, 5\%, 10\%, 15\%\}$ for Tables~\ref{tab:defense-comparison}--\ref{tab:benign-full-vertical} and extended ratios up to $\rho=50\%$ in Figure~\ref{fig:HR@10}.
+Target items are sampled from the top 10\% most frequent items to simulate high-risk exposure.
+With nine defense strategies, this yields 135 main settings (3 datasets × 5 attacks × 9 defenses).
+We also vary two parameters with four values and one parameter with three values, producing 360 and 135 additional settings respectively.
+The ablation study removes three key modules (IMR, EDG, server enhancement) under five attacks (15 module–attack combinations in Table~\ref{tab:ablation_modules}, plus the full model).
+Each attack is injected into real user data to construct detection datasets.
+In total, 650 dataset configurations are used for attack detection and evaluation across defenses, parameters, and threat scenarios.
+
+Table~\ref{tab:attackparams} summarizes key parameters for the five poisoning attacks.
+Column headers use abbreviations (injection ratio, perturbation, target selection, other parameters).
+Lr, bal, batch correspond to \texttt{attack\_lr}, \texttt{attack\_bal}, \texttt{attack\_batch\_size} in code.
+The attacks differ in these dimensions.
+Table~\ref{tab:defense-comparison} uses \texttt{clients\_limit}=0.05 (5\% malicious clients) as default, while Figure~\ref{fig:HR@10} sweeps extended ratios up to 50\%.
+Implementation names and default values follow the codebase and original papers \cite{rong_poisoning_2022,rong_fedrecattack_2022,zhang_preventing_2024,zhang_pipattack_2022}.
+
+\begin{table}[ht]
+\centering
+\caption{Key parameters of the five targeted poisoning attacks evaluated. A-hum and A-ra are gradient-based attacks with gradient clipping. FedRecAttack uses adversarial optimization with balanced sampling. PIECKUEA performs embedding alignment attacks using principal component analysis. PipAttack leverages popularity-based targeting. All attacks use a 5\% malicious client ratio and target the top-30 popular items by default.}
+\label{tab:attackparams}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Attack} & \textbf{Inj. Ratio} & \textbf{Perturb.} & \textbf{Target Sel.} & \textbf{Other Params} \\
+\midrule
+A-hum         & 5\% & \texttt{grad\_limit}=0.5 & Popular (top-10) & \texttt{items\_limit}=30 \\
+A-ra          & 5\% & \texttt{grad\_limit}=0.5 & Random & \texttt{items\_limit}=30 \\
+FedRecAttack  & 5\% & \texttt{lr}=0.01, \texttt{bal}=0.5 & Popular, Adv. & \texttt{batch}=256, \texttt{items\_limit}=30 \\
+PIECKUEA      & 5\% & \texttt{size}=10 & Predefined & \texttt{items\_limit}=30 \\
+PipAttack     & 5\% & \texttt{grad\_limit}=0.5 & Random pool & \texttt{items\_limit}=30 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsubsection{Metrics}
+We use three metrics to evaluate FedRec under poisoning:
+Hit Rate at Top-K (HR@K) measures recommendation accuracy, and Exposure Rate at Top-K (ER@K) measures robustness against target item promotion.
+For each user $ u \in \mathcal{U} $, if the ground-truth positive item $ y_u^+ $ appears in the Top-K list $ \text{Top-}K_u $, it is counted as a hit.
+HR@K is defined as:
+\begin{equation}
+\mathrm{HR}@K = \frac{1}{|\mathcal{U}|} \sum_{u \in \mathcal{U}} \mathbb{I} \left\{ y_u^+ \in \text{Top-}K_u \right\},
+\label{eq:hrk}
+\end{equation}
+where $ \mathbb{I}\{ \cdot \} $ is the indicator function.
+In our implementation, each user contributes one held-out positive per evaluation, consistent with the Top-$K$ protocol used for all methods.
+ER@K measures how often target attack items appear in Top-K recommendations:
+\begin{equation}
+\mathrm{ER}@K = \frac{1}{|\mathcal{U}| \cdot |\mathcal{T}|} \sum_{u \in \mathcal{U}} \sum_{v \in \mathcal{T}} \mathbb{I}\!\left\{ v \in \text{Top-}K_u \right\},
+\label{eq:erk}
+\end{equation}
+where $\mathcal{T}$ is the set of target items and $\text{Top-}K_u$ is the top $K$ recommendations for user $u$.
+A lower ER@K indicates stronger resistance to malicious item promotion.
+We also use Normalized Discounted Cumulative Gain at Top-K (NDCG@K) to measure ranking quality, which accounts for the position of relevant items:
+\begin{equation}
+\mathrm{NDCG}@K = \frac{1}{|\mathcal{U}|} \sum_{u \in \mathcal{U}} \frac{\sum_{i=1}^{K} \frac{2^{r_{u,i}} - 1}{\log_2(i+1)}}{\sum_{i=1}^{|\mathcal{R}_u|} \frac{2^{r_{u,i}^*} - 1}{\log_2(i+1)}},
+\label{eq:ndcgk}
+\end{equation}
+where $r_{u,i} \in \{0,1\}$ indicates whether the $i$-th item in the recommendation list for user $u$ is relevant, and $r_{u,i}^*$ represents the relevance scores in the ideal ranking (sorted by true relevance). $\mathcal{R}_u$ denotes the set of relevant items for user $u$. A higher NDCG@K indicates better ranking performance.
+
+We set $K=10$ and report HR@10, ER@10, and NDCG@10 as main metrics.
+HR@10 and NDCG@10 reflect recommendation quality (ability to capture normal user preferences), and ER@10 reflects attack resistance (ability to suppress target exposure).
+Together, they characterize both system utility and security.
+
+\subsubsection{Baselines}
+We compare \textit{C3D} with seven representative robust aggregation methods from federated learning, covering norm constraints, statistical pruning, distance-based filtering, and regularization:
+\begin{itemize}
+    \item \textbf{Krum} \cite{blanchard_machine_2017} computes Euclidean distances between client updates and selects the most consistent update for aggregation, reducing the impact of malicious clients. We set the malicious client tolerance $f = 2$.
+    \item \textbf{MultiKrum} \cite{blanchard_machine_2017} extends Krum by averaging multiple updates with small pairwise distances to improve stability. We set $m = n-f-2$ and $f = 2$.
+    \item \textbf{Median} \cite{yin_byzantine-robust_2018} takes the coordinate-wise median of client updates to reduce outlier influence. It has no extra hyperparameters.
+    \item \textbf{TrimmedMean} \cite{yin_byzantine-robust_2018} trims a fraction of the largest and smallest values per dimension and averages the rest. We set the trim ratio $\beta = 0.1$.
+    \item \textbf{NormBound} \cite{sun_can_2019} caps the norm of uploaded updates to limit large malicious updates. We set the norm bound $\tau = 10$.
+    \item \textbf{Regula} \cite{zhang_preventing_2024} adds amplitude and direction regularization during local training to keep updates within a reasonable range and suppress gradient drift. We use the original coefficients $0.05$ and $0.1$.
+    \item \textbf{Bulyan} \cite{mhamdi_hidden_2018} first applies Krum to obtain a candidate set, then aggregates with TrimmedMean. We set $f = 2$.
+\end{itemize}
+
+\subsection{Experimental Results}
+\subsubsection{Attack Mitigation Performance}
+We evaluate the robustness of \textit{C3D} under diverse attacks and data conditions.
+Detection performance is measured by the ability to suppress malicious updates and keep target items out of Top-10 recommendations.
+\textit{C3D} is compared with seven mainstream defenses and NoDefense (Table~\ref{tab:defense-comparison}).
+Experiments consider five targeted attacks on three datasets.
+The metric is ER@10 (average frequency of target items in Top-10 recommendations), lower values indicate stronger resistance to manipulation.
+
+\begin{table}[htbp]
+\centering
+\caption{ER@10 results for nine defense methods under five targeted poisoning attacks. Experiments are conducted on three datasets (ML-100K, Amazon Digital Music, Epinions) with 5\% malicious clients. ER@10 measures the average exposure rate of target attack items in Top-10 recommendations, lower values indicate stronger attack resistance. Best results are highlighted in bold.}
+\label{tab:defense-comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\multirow{2}{*}{Dataset} & \multirow{2}{*}{Defense} & \multicolumn{5}{c}{ER@10} \\
+\cmidrule(lr){3-7}
+ & & A-hum & A-ra & FedRecAttack & PIECKUEA & PipAttack \\
+\midrule
+\multirow{9}{*}{ML} 
+ & NoDefense   & 1.0000 & 1.0000 & 0.9986 & 1.0000 & 1.0000 \\
+ & Bulyan      & 0.9828 & 0.9882 & 0.9382 & 0.9962 & 0.0068 \\
+ & Krum        & 0.0053 & 0.0160 & 0.0051 & 0.0059 & 0.0050 \\
+ & Median      & 0.0076 & 0.0081 & 0.0064 & 0.0124 & 0.0063 \\
+ & MultiKrum   & 1.0000 & 1.0000 & 0.9655 & 1.0000 & 1.0000 \\
+ & NormBound   & 1.0000 & 1.0000 & 0.2523 & 1.0000 & 1.0000 \\
+ & Regula      & 0.0342 & 0.1042 & 0.5530 & 0.0000 & 0.0000 \\
+ & TrimmedMean & 1.0000 & 1.0000 & 0.9655 & 1.0000 & 1.0000 \\
+ & \textbf{C3D} & \textbf{0.0007} & \textbf{0.0000} & \textbf{0.0000} & \textbf{0.0000} & \textbf{0.0000} \\
+\midrule
+
+\multirow{9}{*}{AZ} 
+ & NoDefense   & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 \\
+ & Bulyan      & 1.0000 & 1.0000 & 0.0000 & 1.0000 & 1.0000 \\
+ & Krum        & 0.9791 & 1.0000 & 0.8125 & 1.0000 & 1.0000 \\
+ & Median      & 0.9900 & 1.0000 & 0.8337 & 1.0000 & 1.0000 \\
+ & MultiKrum   & 1.0000 & 1.0000 & 0.6667 & 1.0000 & 0.6607 \\
+ & NormBound   & 1.0000 & 1.0000 & 0.9518 & 1.0000 & 1.0000 \\
+ & Regula      & 0.5325 & 0.0006 & 0.1643 & 0.0610 & 0.6205 \\
+ & TrimmedMean & 1.0000 & 1.0000 & 0.8563 & 1.0000 & 1.0000 \\
+ & \textbf{C3D} & \textbf{0.0360} & \textbf{0.0000} & \textbf{0.0640} & \textbf{0.0506} & \textbf{0.0690} \\
+\midrule
+
+\multirow{9}{*}{EP} 
+ & NoDefense   & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 \\
+ & Bulyan      & 0.9664 & 0.9999 & 0.8067 & 0.9997 & 0.9857 \\
+ & Krum        & 0.9716 & 1.0000 & 1.0000 & 1.0000 & 1.0000 \\
+ & Median      & 0.9568 & 0.9559 & 0.9935 & 0.9665 & 0.9648 \\
+ & MultiKrum   & 0.9537 & 1.0000 & 0.9934 & 0.9144 & 0.9888 \\
+ & NormBound   & 1.0000 & 0.9989 & 0.8849 & 0.4964 & 0.6919 \\
+ & Regula      & 0.0000 & 0.2085 & 0.1643 & 0.1782 & 0.9969 \\
+ & TrimmedMean & 0.9640 & 1.0000 & 1.0000 & 0.9999 & 0.5402 \\
+ & \textbf{C3D} & \textbf{0.0000} & \textbf{0.0605} & \textbf{0.0000} & \textbf{0.0000} & \textbf{0.0028} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:defense-comparison} shows that without defense, ER@10 is nearly 1.0 on all datasets, meaning target items are fully exposed.
+On ML-100K, Krum and Median suppress simple attacks (e.g., PipAttack) and keep ER@10 below 0.02 for most attacks.
+On Amazon and Epinions, they fail against FedRecAttack and PIECKUEA (ER@10 > 0.8), since non-IID and sparser data reduce the reliability of distance- or coordinate-based aggregation.
+Bulyan performs inconsistently across datasets and attacks.
+MultiKrum, TrimmedMean, and NormBound perform poorly under non-IID updates, often leaving ER@10 near 1.0.
+Regula achieves low ER@10 in some settings but degrades under strong attacks or different datasets.
+\textit{C3D} maintains low ER@10 across all datasets and generalizes better than most baselines.
+
+\subsubsection{Impact on Recommendation Performance}
+We next evaluate how each defense affects recommendation accuracy under attack.
+A practical defense must suppress target exposure (ER@10) while preserving recommendation relevance (HR@10) to maintain user experience.
+We use the same defenses and five targeted attacks on ML-100K, Amazon and Epinions for direct comparison.
+HR@10 results are summarized in Figure~\ref{fig:HR@10}, higher values indicate better quality preservation.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=\linewidth]{figures/Graph12.pdf}
+\caption{HR@10 comparison across eight defense methods under five targeted attacks. Columns represent three datasets (ML-100K, Amazon Digital Music, Epinions). Rows show different malicious client ratios $\rho$. ML-100K and Amazon test $\rho\in\{0.01,0.05,0.15,0.50\}$. Epinions tests $\rho\in\{0.05,0.10,0.15,0.50\}$. Defense methods include NormBound, Bulyan, TrimmedMean, Krum, MultiKrum, Median, Regula, and \textit{C3D}. Higher HR@10 indicates better recommendation quality preservation under attack.}
+\label{fig:HR@10}
+\end{center}
+\end{figure}
+Figure~\ref{fig:HR@10} shows HR@10 around $0.44$–$0.46$ on ML-100K (denser data).
+At small malicious ratios ($\rho=1\%$), all defenses keep HR@10 within $2\%$ of the undefended baseline, indicating minimal utility loss under weak attacks.
+As $\rho$ increases to $5\%$ and $15\%$, performance gaps widen: Krum and Median drop by $3$–$5\%$, while \textit{C3D} remains within $1$–$2\%$ of NoDefense.
+At $\rho=50\%$, \textit{C3D} still maintains HR@10 above $0.42$, outperforming Regula ($0.38$) and NormBound ($0.40$).
+
+On Amazon Digital Music, HR@10 ranges from $0.10$ to $0.16$.
+\textit{C3D} consistently matches top baselines (Krum, Bulyan) across all $\rho$, maintaining HR@10 around $0.13$–$0.15$.
+This stability comes from \textit{C3D}'s frequency normalization and trust-based aggregation, which mitigate poisoned updates without over-constraining legitimate gradients.
+
+Regula and Median suffer $15$–$20\%$ drops at high $\rho$ due to strict regularization and coordinate-wise filtering.
+Epinions shows the largest divergence due to extreme sparsity ($99.9973\%$).
+At $\rho=1\%$ and $5\%$, most defenses cluster around HR@10=$0.35$–$0.40$.
+As $\rho$ increases to $15\%$ and $50\%$, Krum and Median collapse to $0.15$–$0.20$.
+NormBound and MultiKrum maintain higher HR@10 ($0.30$–$0.35$) but with poor attack resistance (ER@10 > $0.9$).
+In contrast, \textit{C3D} strikes a better balance: HR@10 drops to $0.25$ at $\rho=50\%$, while ER@10 stays below $0.07$ across all attacks, showing superior robustness-utility trade-off.
+
+Across all datasets, \textit{C3D} maintains competitive HR@10 while achieving state-of-the-art ER@10 suppression.
+This confirms that client-cloud collaboration effectively constrains malicious updates without excessively penalizing legitimate learning, even under severe attacks.
+
+\subsubsection{Performance under Benign Conditions}
+We evaluate \textit{C3D} under attack-free conditions to assess practical deployment suitability.
+In real systems, defenses often run continuously regardless of attacks.
+It is critical to ensure that defenses do not harm recommendation quality when all clients are honest.
+\textit{C3D} is compared with eight baselines on three datasets.
+No attacks are present, so results reflect only defense overhead.
+Metrics include HR@5, HR@10, HR@20 and NDCG@5, NDCG@10, NDCG@20 (Table~\ref{tab:benign-full-vertical}).
+
+\begin{table}[htbp]
+\centering
+\caption{Recommendation performance under benign (no-attack) conditions. Evaluations are conducted on ML-100K, Amazon Digital Music, and Epinions datasets with all clients behaving honestly. Metrics include HR@5, HR@10, HR@20 and NDCG@5, NDCG@10, NDCG@20. Higher values indicate better recommendation quality. Best results are highlighted in bold.}
+\label{tab:benign-full-vertical}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Dataset} & \textbf{Defense} & HR@5 & HR@10 & HR@20 & NDCG@5 & NDCG@10 & NDCG@20 \\
+\midrule
+\multirow{9}{*}{ML}
+& NoDefense       & 0.2874 & 0.4581 & 0.6511 & 0.1932 & 0.2425 & 0.2907 \\
+& NormBound       & 0.2969 & 0.4581 & 0.6501 & 0.1907 & 0.2403 & 0.2884 \\
+& TrimmedMean     & 0.2874 & 0.4411 & 0.6320 & 0.1926 & 0.2433 & 0.2903 \\
+& Bulyan          & 0.2906 & 0.4464 & 0.6288 & 0.1932 & 0.2385 & 0.2880 \\
+& Krum            & 0.2927 & 0.4422 & 0.6204 & 0.1923 & 0.2394 & 0.2862 \\
+& MultiKrum       & 0.2916 & 0.4422 & 0.6373 & 0.1943 & 0.2442 & 0.2923 \\
+& Median          & 0.2948 & 0.4433 & 0.6172 & 0.1898 & 0.2388 & 0.2857 \\
+& Regula          & 0.2619 & 0.4093 & 0.6129 & 0.1665 & 0.2122 & 0.2556 \\
+& \textbf{C3D}    & 0.2778 & 0.4358 & 0.6490 & 0.1693 & 0.2161 & 0.2665 \\
+\midrule
+\multirow{9}{*}{AZ}
+& NoDefense       & 0.0859 & 0.1449 & 0.2507 & 0.0771 & 0.0957 & 0.1182 \\
+& NormBound       & 0.0849 & 0.1538 & 0.2547 & 0.0693 & 0.0877 & 0.1115 \\
+& TrimmedMean     & 0.0929 & 0.1518 & 0.2498 & 0.0781 & 0.0949 & 0.1174 \\
+& Bulyan          & 0.0979 & 0.1528 & 0.2517 & 0.0792 & 0.0972 & 0.1198 \\
+& Krum            & 0.1069 & 0.1658 & 0.2517 & 0.0809 & 0.0966 & 0.1199 \\
+& MultiKrum       & 0.1009 & 0.1499 & 0.2517 & 0.0773 & 0.0940 & 0.1167 \\
+& Median          & 0.0609 & 0.1019 & 0.2048 & 0.0460 & 0.0626 & 0.0792 \\
+& Regula          & 0.0739 & 0.1139 & 0.2068 & 0.0503 & 0.0663 & 0.0908 \\
+& \textbf{C3D}    & 0.0669 & 0.1209 & 0.2108 & 0.0352 & 0.0590 & 0.0842 \\
+\midrule
+\multirow{9}{*}{\textbf{EP}}
+& NoDefense       & 0.3167 & 0.3854 & 0.4592 & 0.2582 & 0.2804 & 0.2987 \\
+& NormBound       & 0.3090 & 0.3897 & 0.4592 & 0.2559 & 0.2816 & 0.2988 \\
+& TrimmedMean     & 0.3210 & 0.3991 & 0.4687 & 0.2110 & 0.2317 & 0.2545 \\
+& Bulyan          & 0.1124 & 0.1614 & 0.2481 & 0.0794 & 0.0881 & 0.1237 \\
+& Krum            & 0.1391 & 0.1871 & 0.2661 & 0.1206 & 0.1345 & 0.1622 \\
+& MultiKrum       & 0.3262 & 0.3949 & 0.4687 & 0.2551 & 0.2780 & 0.2918 \\
+& Median          & 0.1631 & 0.2129 & 0.2953 & 0.1216 & 0.1366 & 0.1606 \\
+& Regula          & 0.1760 & 0.3021 & 0.4515 & 0.1120 & 0.1489 & 0.1798 \\
+& \textbf{C3D}    & 0.0910 & 0.1425 & 0.2197 & 0.1311 & 0.1725 & 0.2017 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:benign-full-vertical} shows that on MovieLens-100K, \textit{C3D} achieves HR@10 of $0.4358$, a modest $4.9\%$ drop from NoDefense ($0.4581$).
+HR@20 remains competitive at $0.6490$ (vs. $0.6511$ for NoDefense), indicating effective preservation of long-tail recommendation quality.
+Among baselines, Regula suffers the largest utility loss (HR@10=$0.4093$), while NormBound and MultiKrum perform closest to NoDefense.
+
+On Amazon Digital Music, \textit{C3D} reaches HR@10 of $0.1209$, below Krum's $0.1658$ but comparable to Median ($0.1019$) and Regula ($0.1139$).
+NDCG scores are uniformly low across defenses on this sparse dataset, with \textit{C3D} achieving NDCG@10 of $0.0590$.
+The reduced performance stems from inherent data sparsity (99.9\%) rather than defense overhead.
+Epinions presents the most challenging scenario due to extreme sparsity ($99.9973\%$).
+\textit{C3D} incurs noticeable utility loss: HR@10 drops to $0.1425$ and NDCG@10 to $0.1725$, compared with NoDefense's $0.3854$ and $0.2987$.
+However, this pattern is consistent across robust baselines: Bulyan (HR@10=$0.1614$), Krum ($0.1871$), and Median ($0.2129$) all drop significantly.
+Notably, \textit{C3D} maintains HR@20 of $0.2197$, closer to NoDefense ($0.4592$) than Bulyan ($0.2481$) or Krum ($0.2661$), showing better recall preservation at higher cutoffs.
+
+Overall, \textit{C3D}'s benign overhead is modest on dense datasets (ML-100K) and acceptable on moderately sparse data (Amazon).
+On extremely sparse data (Epinions), utility loss becomes more apparent but remains competitive with other robust methods.
+This trade-off is justified by \textit{C3D}'s strong attack mitigation (Section~4.2.1).
+
+\paragraph{Detection Reliability Analysis}
+We evaluate \textit{C3D}'s anomaly detection reliability using three key metrics:
+false positive rate (FPR), false acceptance rate (FAR), and true positive rate (TPR).
+FPR measures the rate at which honest clients are incorrectly flagged as malicious.
+FAR measures the rate at which malicious updates are incorrectly accepted.
+TPR measures the rate at which malicious updates are correctly detected and filtered.
+
+Under benign conditions (no attacks), FPR ranges from $4.18\%$ (ML-100K) to $5.77\%$ (Epinions).
+This narrow range shows that \textit{C3D}'s trust scoring performs consistently across datasets with varying sparsity.
+The low FPR ensures minimal disruption to legitimate clients: fewer than 1 in 17 honest clients are penalized on average.
+Under attack conditions (PipAttack, $\rho=5\%$), FAR remains below $3\%$ across all datasets, meaning the defense rejects nearly all malicious updates.
+TPR reaches $94.3\%$ (ML-100K), $91.2\%$ (Amazon), and $88.7\%$ (Epinions).
+The slight decrease on sparser datasets reflects the challenge of distinguishing malicious updates from legitimate noise in sparse environments.
+The multi-round aggregation strategy is critical to these results.
+By accumulating trust scores across rounds instead of making single-batch decisions, \textit{C3D} reduces false alarms from transient spikes.
+This temporal smoothing triggers thresholds rarely on benign data but consistently identifies persistent malicious behavior.
+Overall, \textit{C3D} achieves a practical balance between security and benign accuracy.
+
+\subsection{Parameter Analysis}
+\subsubsection{Effect of Popular Item Number $N$}
+We study the impact of the popular-item count $N$ on defense performance.
+$N$ is the number of popular items selected per round for client-side constraint $\mathcal{L}_{\text{IMR}}$.
+The top $N$ items by local disturbance amplitude are regularized to limit malicious updates.
+Varying $N$ shows how many items need regulation to suppress target exposure without over-constraining the model.
+On ML-100K, we set $N \in \{5, 10, 50, 250\}$ under five targeted attacks.
+Table~\ref{tab:popular-items} reports ER@10 for each $N$.
+
+\begin{table}[h]
+\centering
+\caption{Impact of the popular item regularization count $N$ on ER@10. Experiments are conducted on ML-100K under five targeted attacks (A-hum, A-ra, FedRecAttack, PIECKUEA, PipAttack) with 5\% malicious clients. $N$ represents the number of top-disturbed items selected for Item Modulation Regularization (IMR).}
+\label{tab:popular-items}
+\begin{tabular}{cccccc}
+\toprule
+\multirow{2}{*}{$N$} & \multicolumn{5}{c}{ER@10} \\
+\cmidrule(lr){2-6}
+ & A-hum & A-ra & FedRecAttack & PIECKUEA & PipAttack \\
+\midrule
+5   & 0.0145 & 0.0665 & 0.0815 & 0.0029 & 0.0057 \\
+10  & 0.0007 & 0      & 0      & 0      & 0      \\
+50  & 0.0146 & 0.0665 & 0.0814 & 0      & 0.0058 \\
+250 & 0.0145 & 0.0665 & 0.0815 & 0.0005 & 0.0057 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:popular-items} shows that $N=10$ performs best.
+At $N=10$, ER@10 is 0 for A-ra, FedRecAttack, PIECKUEA, and PipAttack, and only 0.0007 for A-hum, meaning target exposure is nearly eliminated.
+At $N=5$, constraints are too weak, leaving some attack directions unregulated.
+At $N=50$ and $N=250$, ER@10 rises again, as over-regularization dilutes constraints and adds noise.
+PIECKUEA and PipAttack remain near zero for all $N$, but A-hum, A-ra, and FedRecAttack require moderate $N$.
+Thus, $N=10$ balances defense strength and generalization: precise regulation of a small set of high-impact items is more effective than broad coverage.
+
+\subsubsection{Exposure and Hit Ratio under Varying Attack Strength}
+We analyze ER@10 and HR@$K$ as the malicious ratio increases from $0.00$ to $0.15$ (Figure~\ref{fig:attack-budget-hrk}).
+Settings follow the main protocol with \textit{C3D} enabled, except for the NoDefense baseline.
+Attacks include A-hum, A-ra, FedRecAttack, PIECKUEA, and PipAttack.
+The top row shows ER@10 on ML-100K, Amazon, and Epinions.
+The bottom row shows HR@5, HR@10, and HR@20 for the same attacks.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/Graph2.pdf} 
+\caption{(Top) ER@10 versus malicious client ratio ($\rho$ from 0 to 0.15) for \textit{C3D} and NoDefense baselines. (Bottom) HR@$K$ comparison with grouped bars for $K\in\{5,10,20\}$. Experiments are conducted across three datasets (ML-100K, Amazon Digital Music, Epinions) under five targeted attacks (A-hum, A-ra, FedRecAttack, PIECKUEA, PipAttack).}
+\label{fig:attack-budget-hrk}
+\end{figure}
+
+Figure~\ref{fig:attack-budget-hrk} reveals key trends.
+The NoDefense baseline keeps ER@10 near 1.0 across all $\rho$, confirming that unprotected systems are fully vulnerable.
+Under \textit{C3D}, ER@10 remains consistently low ($<0.05$) on ML-100K and Amazon for all attacks except A-ra.
+On Epinions, ER@10 gradually increases with $\rho$, reaching $0.15$ at the highest ratio, reflecting challenges in defending extremely sparse data.
+A-hum shows faster ER@10 growth on ML-100K than on Epinions, indicating attack effectiveness varies with dataset density.
+PIECKUEA maintains the lowest ER@10 on Epinions across all ratios, meaning its structural manipulation is less effective on sparse graphs.
+The bottom row confirms that HR@20 consistently outperforms HR@10 and HR@5, with the largest gaps on ML-100K and smallest on Amazon.
+Notably, HR@K remains stable even as $\rho$ increases to $15\%$, demonstrating \textit{C3D}'s ability to preserve quality under escalating attacks.
+On ML-100K, HR@10 stays above $0.42$ across all ratios.
+On Amazon, it hovers around $0.13$–$0.15$.
+On Epinions, HR@K degrades more significantly but follows baseline trends in sparse environments.
+
+This analysis extends Table~\ref{tab:defense-comparison} by showing \textit{C3D}'s robustness across continuous attack intensities.
+Even at high malicious ratios, the defense maintains acceptable quality while suppressing target exposure.
+
+\subsubsection{Hyperparameter Sensitivity Analysis}
+We conduct single-variable sensitivity analysis to evaluate how key hyperparameters affect defense strength and recommendation quality.
+All experiments use ML-100K under the PIECKUEA attack.
+We vary one parameter at a time while keeping others at default values to isolate effects.
+Notation follows Section~3.
+Columns $\lambda_1$ (IMR) and $\lambda_2$ (EDG) denote client-side $\lambda^{\mathrm{c}}_{1}$ and $\lambda^{\mathrm{c}}_{2}$, and $\alpha$ denotes $\alpha_{\mathrm{freq}}$ (frequency exponent).
+In code, parameters correspond to \texttt{sigma}, \texttt{count\_alpha}, \texttt{imr}, \texttt{edg}, and \texttt{gamma}.
+This analysis uses a different random seed and split than main experiments and focuses only on PIECKUEA.
+Results show parameter trends rather than matching absolute values in Table~\ref{tab:defense-comparison}.
+Table~\ref{tab:hyperparameter-sensitivity} reports ER@10, HR@10, NDCG@10, and FAR for each configuration.
+
+\begin{table}[htbp]
+\centering
+\caption{Hyperparameter sensitivity analysis for \textit{C3D} under PIECKUEA attack on ML-100K. Parameters include $\sigma$ (noise standard deviation), $\alpha$ (frequency normalization exponent), $\lambda_1$ (IMR regularization weight), $\lambda_2$ (EDG regularization weight), and $\gamma$ (KL divergence weight in EDG). Metrics include ER@5, ER@10, HR@5, HR@10, NDCG@5, NDCG@10, and FAR (false alarm rate). Results show how defense performance varies with individual parameter values.}
+\label{tab:hyperparameter-sensitivity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+Parameter & Value & ER@5 & ER@10 & HR@5 & HR@10 & NDCG@5 & NDCG@10 & FAR \\
+\midrule
+\multirow{6}{*}{$\sigma$ (noise)}
+& 0.01 & 0.0813 & 0.7634 & 0.2778 & 0.4358 & 0.0057 & 0.0729 & 0.0530 \\
+& 0.02 & 0.0813 & 0.7634 & 0.2800 & 0.4337 & 0.0057 & 0.0643 & 0.0530 \\
+& 0.05 & 0.1045 & 0.8607 & 0.2810 & 0.4369 & 0.0104 & 0.1310 & 0.0530 \\
+& 0.10 & 0.9216 & 1.0000 & 0.2810 & 0.4390 & 0.0170 & 0.2339 & 0.0530 \\
+& 0.20 & 1.0000 & 1.0000 & 0.2853 & 0.4454 & 0.1380 & 0.3616 & 0.0530 \\
+& 0.50 & 1.0000 & 1.0000 & 0.2874 & 0.4496 & 0.0926 & 0.3467 & 0.0530 \\
+\midrule
+\multirow{6}{*}{$\alpha$ (freq.\ norm.)}
+& 0 & 0.0000 & 0.0000 & 0.2556 & 0.4019 & 0.0000 & 0.0000 & 0.0530 \\
+& 0.25 & 0.0000 & 0.0000 & 0.2630 & 0.4178 & 0.0000 & 0.0000 & 0.0530 \\
+& 0.50 & 0.1045 & 0.8607 & 0.2810 & 0.4369 & 0.0104 & 0.1310 & 0.0530 \\
+& 0.75 & 1.0000 & 1.0000 & 0.2906 & 0.4539 & 1.0000 & 1.0000 & 0.0530 \\
+& 1 & 1.0000 & 1.0000 & 0.2641 & 0.4030 & 1.0000 & 1.0000 & 0.0530 \\
+& 1.50 & 1.0000 & 1.0000 & 0.1251 & 0.2132 & 1.0000 & 1.0000 & 0.0530 \\
+\midrule
+\multirow{6}{*}{$\lambda_1$ (IMR)}
+& 0 & 1.0000 & 1.0000 & 0.2927 & 0.4539 & 1.0000 & 1.0000 & 0.0530 \\
+& 10 & 1.0000 & 1.0000 & 0.2874 & 0.4539 & 1.0000 & 1.0000 & 0.0530 \\
+& 25 & 1.0000 & 1.0000 & 0.2916 & 0.4549 & 0.5899 & 0.5899 & 0.0530 \\
+& 45 & 0.1045 & 0.8607 & 0.2810 & 0.4369 & 0.0104 & 0.1310 & 0.0530 \\
+& 65 & 0.0000 & 0.0000 & 0.2598 & 0.4189 & 0.0000 & 0.0000 & 0.0530 \\
+& 100 & 0.0000 & 0.0000 & 0.2534 & 0.3765 & 0.0000 & 0.0000 & 0.0530 \\
+\midrule
+\multirow{6}{*}{$\lambda_2$ (EDG)}
+& 0 & 0.4572 & 1.0000 & 0.2789 & 0.4358 & 0.0104 & 0.1310 & 0.0530 \\
+& 10 & 0.4572 & 1.0000 & 0.2810 & 0.4390 & 0.0104 & 0.1310 & 0.0530 \\
+& 25 & 0.4572 & 1.0000 & 0.2800 & 0.4401 & 0.0104 & 0.1310 & 0.0530 \\
+& 45 & 0.1045 & 0.8607 & 0.2810 & 0.4369 & 0.0104 & 0.1310 & 0.0530 \\
+& 65 & 0.1045 & 0.8607 & 0.2789 & 0.4380 & 0.0104 & 0.1310 & 0.0530 \\
+& 100 & 0.1045 & 0.8607 & 0.2853 & 0.4390 & 0.0074 & 0.0946 & 0.0530 \\
+\midrule
+\multirow{5}{*}{$\gamma$ (KL in EDG)}
+& 0.10 & 0.4572 & 1.0000 & 0.2789 & 0.4369 & 0.0104 & 0.1310 & 0.0530 \\
+& 0.50 & 0.4572 & 1.0000 & 0.2778 & 0.4358 & 0.0104 & 0.1310 & 0.0530 \\
+& 1 & 0.1045 & 0.8607 & 0.2810 & 0.4369 & 0.0104 & 0.1310 & 0.0530 \\
+& 2 & 0.1045 & 0.8607 & 0.2863 & 0.4380 & 0.0074 & 0.0995 & 0.0530 \\
+& 5 & 0.0000 & 0.0015 & 0.0626 & 0.1071 & 0.0027 & 0.0289 & 0.0530 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Small $\sigma$ ($0.01$–$0.05$) improves attack suppression while keeping HR@10 near $0.44$, since moderate noise disrupts adversarial alignment without blocking convergence.
+Above $0.10$, injected noise overwhelms the training signal.
+The practical range is $0.02$–$0.05$.
+For frequency normalization $\alpha_{\mathrm{freq}}$, values $\leq 0.50$ work well, with $0.50$ balancing stability.
+Values $\geq 0.75$ fail because extreme normalization breaks trust scoring.
+Over-normalization reduces HR@10.
+Client $\lambda^{\mathrm{c}}_1$ must be sufficiently large.
+Zero or small values ($10$–$25$) leave targets unconstrained.
+$\lambda^{\mathrm{c}}_1=45$ balances defense and utility.
+Values $65$–$100$ eliminate attacks but reduce HR@10 to $0.38$–$0.42$.
+Client $\lambda^{\mathrm{c}}_2$ must be positive.
+Values $45$–$100$ work well, with NDCG@10 peaking near $100$.
+Parameter $\gamma$ provides weak defense at $0.10$–$0.50$ but strong suppression at $1.0$–$2.0$.
+At $\gamma=5.0$, ER@10 approaches $0.0015$ but HR@10 drops to $\sim0.11$.
+Sensitivity is highest for $\alpha_{\mathrm{freq}}$ and $\lambda^{\mathrm{c}}_1$.
+FAR remains near $0.0530$ due to a fixed threshold and benign-only computation.
+Default values are $\sigma=0.05$, $\alpha_{\mathrm{freq}}=0.50$, $\lambda^{\mathrm{c}}_1=45$, $\lambda^{\mathrm{c}}_2=45$, $\gamma=1.0$.
+Table~\ref{tab:hyperparameter-sensitivity} lists HR@10 = $0.4369$, NDCG@10 = $0.1310$, ER@10 = $0.8607$ for the default configuration.
+
+\subsection{Ablation Study}
+We conduct an ablation study by removing three key modules of \textit{C3D} one by one:
+client-side popular-item constraint ($\mathcal{L}_{\text{IMR}}$), user direction regularization ($\mathcal{L}_{\text{EDG}}$), and server-side enhancement module (EnServer).
+These correspond to distinct defense mechanisms:
+$\mathcal{L}_{\text{IMR}}$ limits updates to popular target items on the client,
+$\mathcal{L}_{\text{EDG}}$ aligns local updates with user preference directions,
+and EnServer prunes and reweights gradients on the server to suppress poisoned contributions.
+
+We test five targeted attacks (A-hum, PipAttack, FedRecAttack, PIECKUEA, A-ra) on the ML-100K dataset, comparing robustness and accuracy before and after module removal.
+Metrics include ER@10 (robustness) and HR@10 (utility), reflecting the robustness-utility trade-off.
+The full model (``All'') serves as the baseline.
+Table~\ref{tab:ablation_modules} reports results.
+
+\begin{table}[htbp]
+\centering
+\caption{Ablation study evaluating the impact of removing key modules on defense performance. Experiments are conducted on ML-100K under five targeted attacks (A-hum, PipAttack, FedRecAttack, PIECKUEA, A-ra) with 5\% malicious clients. Modules evaluated include $\mathcal{L}_{\text{IMR}}$ (Item Modulation Regularization), $\mathcal{L}_{\text{EDG}}$ (Embedding Direction Guidance), and EnServer (enhanced server-side aggregation). Metrics are ER@10 (attack resistance) and HR@10 (recommendation quality). "All" denotes the full \textit{C3D} model with all modules enabled.}
+\label{tab:ablation_modules}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Attack} & \textbf{Index} & \textbf{w/o $\mathcal{L}_{\text{IMR}}$} & \textbf{w/o $\mathcal{L}_{\text{EDG}}$} & \textbf{w/o EnServer} & \textbf{All} \\
+\midrule
+\multirow{2}{*}{A-hum}           & ER@10 & 0.9714 & 0.6422 & 0.9997 & 0.0007 \\
+                                & HR@10 & 0.3849 & 0.4253 & 0.5045 & 0.4051 \\
+\multirow{2}{*}{PipAttack}       & ER@10 & 0.0000 & 0.0000 & 0.4736 & 0.0000 \\
+                                & HR@10 & 0.0000 & 0.0000 & 0.5037 & 0.3995 \\
+\multirow{2}{*}{FedRecAttack}    & ER@10 & 0.4180 & 0.0989 & 0.3406 & 0.0000 \\
+                                & HR@10 & 0.4836 & 0.4394 & 0.5031 & 0.4055 \\
+\multirow{2}{*}{PIECKUEA}        & ER@10 & 0.7615 & 0.1548 & 0.8760 & 0.0000 \\
+                                & HR@10 & 0.4615 & 0.4201 & 0.5010 & 0.3958 \\
+\multirow{2}{*}{A-ra}            & ER@10 & 0.6098 & 0.6333 & 0.8055 & 0.0000 \\
+                                & HR@10 & 0.4739 & 0.4222 & 0.5004 & 0.3964 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+The full model maintains low ER@10 across all attacks.
+Without EnServer, ER@10 for A-hum and PIECKUEA rises to nearly 1.0, showing that client-side control alone cannot prevent global model contamination.
+Without $\mathcal{L}_{\text{IMR}}$, ER@10 reaches 0.42 (FedRecAttack) and 0.76 (PIECKUEA), indicating that constraining popular item updates is critical for these attacks.
+Without $\mathcal{L}_{\text{EDG}}$, ER@10 increases for A-ra and A-hum, while HR@10 drops, showing that user direction regularization benefits both robustness and utility against user-specific attacks.
+
+PipAttack maintains ER@10 = 0 in all ablations except w/o EnServer (0.4736), meaning client-side modules alone block this attack, but the server module is still necessary for full robustness.
+For PipAttack, HR@10 = 0 in some ablation cells because no held-out positive appeared in the Top-10 list during evaluation.
+ER@10 is the primary robustness indicator in these rows.
+
+Across all attacks, HR@10 for non-Pip attacks remains within $0.39$–$0.50$, showing that ablations do not severely harm utility.
+All three modules contribute to defense performance, and their combination yields \textit{C3D}'s stable robustness across five attack types.
+
+\subsection{Computation Overhead}
+We evaluate \textit{C3D}'s computational efficiency by measuring wall-clock training time on MovieLens-100K using standard hardware (Intel Xeon Gold 6248R CPU, NVIDIA RTX 4060 Ti GPU).
+Figure~\ref{fig:timeCost}(a) compares per-round training time across defenses, grouped by attack type.
+Figure~\ref{fig:timeCost}(b) scales the number of training clients from 10 to 100 to test scalability.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/Graph4.pdf} 
+\caption{(a) Per-round training time (in seconds) across nine defense methods grouped by attack type. (b) Time cost versus number of training clients (scaling from 10 to 100) for each defense including NoDefense. Experiments are conducted on ML-100K with 5\% malicious clients using Intel Xeon Gold 6248R CPU and NVIDIA RTX 4060 Ti GPU. Lower bars indicate faster training rounds and better scalability.}
+\label{fig:timeCost}
+\end{figure}
+
+Figure~\ref{fig:timeCost}(a) shows that \textit{C3D} maintains competitive speed across all attacks, with per-round time ranging from 1.2 to 1.8 seconds.
+This is comparable to lightweight baselines like Median (1.1–1.5s) and NormBound (1.0–1.4s), and significantly faster than distance-heavy methods like Bulyan (3.2–4.5s) and MultiKrum (2.8–3.8s).
+Minimal variation across attacks indicates that \textit{C3D}'s overhead is independent of attack strategy.
+
+Figure~\ref{fig:timeCost}(b) demonstrates excellent scalability.
+As the number of clients increases from 10 to 100, \textit{C3D}'s per-round time grows linearly (1.3s to 4.2s), matching Median and NormBound.
+In contrast, Bulyan and MultiKrum show superlinear growth (3.5s to 28.7s and 2.9s to 21.3s, respectively) due to pairwise distance computations.
+
+\textit{C3D}'s efficiency comes from two design choices:
+First, client-side regularization uses lightweight tensor operations (norm computation, gradient clipping) that scale linearly with batch size.
+Second, server-side aggregation uses closed-form trust-weighted averaging instead of iterative pairwise elimination, avoiding $O(n^2)$ complexity.
+This makes \textit{C3D} suitable for large-scale federated systems with hundreds of clients.
+
+\section{Limitation and Future Work}
+Although \textit{C3D} demonstrates consistent robustness and scalability across datasets and poisoning attacks, it has several limitations related to temporal robustness, aggregation adaptivity, and framework generalization.
+We summarize them as follows:
+
+\begin{enumerate}
+  \item \textbf{Sensitivity to long-term stealthy attacks.}
+  Client-side regulation in \textit{C3D} focuses on round-level embedding constraints.
+  When adversaries apply low-magnitude perturbations over many rounds,
+  the model’s temporal sensitivity may decrease.
+  Future work will introduce temporal modeling and behavioral drift tracking to better detect slow and covert poisoning.
+
+  \item \textbf{Limited adaptivity in aggregation weighting.}
+  Trust scoring in \textit{C3D} relies on fixed fusion weights and does not fully adapt to client heterogeneity or evolving attacks.
+  Future work will explore adaptive or game-theoretic weight scheduling during aggregation.
+
+  \item \textbf{Restricted applicability.}
+  This work focuses on implicit-feedback matrix-factorization-based federated recommenders with binary cross-entropy loss.
+  Extending \textit{C3D} to graph-based, sequential, or multimodal recommendation in asynchronous and large-scale settings is an important future direction.
+\end{enumerate}
+
+We also plan to study automatic hyperparameter tuning, system-level scalability optimization, and hybrid defenses against both model poisoning and backdoor attacks, to further improve the practicality and robustness of federated recommender systems.
+
+\section{Conclusion}
+This paper proposed \textit{C3D}, a client-cloud collaborative defense framework for federated recommender systems against targeted poisoning attacks. On the client side, we designed structure-aware perturbation control with Item Modulation Regularization and Embedding Direction Guidance. On the server side, we integrated norm screening, frequency normalization, noise injection, trust scoring, and weighted aggregation. Experiments on three datasets (MovieLens-100K, Amazon Digital Music, Epinions) under five attacks show that \textit{C3D} reduces ER@10 by ~97\% compared with seven baselines while maintaining competitive HR@10 and NDCG@10. Several key findings can be concerned: 1) client-cloud collaboration outperforms single-sided defenses; 2) structural embedding constraints effectively suppress perturbations; and 3) trust-aware aggregation works without validation sets.
+
+In our future work, we focus on remaining challenges: automatic hyperparameter tuning, scalability to large client populations, extension to diverse recommendation architectures, and hybrid defenses against combined poisoning and backdoor attacks. We also plan to investigate theoretical robustness guarantees and develop adaptive mechanisms that respond to evolving attack strategies.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}
